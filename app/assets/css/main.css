@@ -35,6 +35,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;
@@ -292,7 +293,7 @@ h3 {
 .hero-description {
   font-size: 1.025rem;
   color: var(--muted);
-  max-width: 430px;
+  max-width: 550px;
 }
 .placeholder-inline {
   display: block;
@@ -767,6 +768,18 @@ h3 {
   .project-card-link:focus-visible .project-card-info {
     opacity: 1;
   }
+  .project-card--text .project-card-info {
+    opacity: 1;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .project-card--text .project-card-summary,
+  .project-card--text .project-card-technology {
+    color: var(--muted);
+  }
+  .project-card--text .project-card-action {
+    text-decoration-color: var(--field-border);
+  }
 }
 .detail-page {
   padding-block: 50px 90px;
@@ -932,6 +945,41 @@ h3 {
   margin-top: 40px;
   font-size: 0.85rem;
   max-width: 330px;
+}
+.contact-channels {
+  align-self: start;
+  border-top: 1px solid var(--line);
+}
+.contact-channel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 25px 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background 160ms;
+}
+.contact-channel:hover {
+  background: var(--surface);
+}
+.contact-channel:active {
+  background: var(--surface);
+}
+.contact-channel-name {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.contact-channel-value {
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2.1vw, 1.8rem);
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.contact-channel-action {
+  font-size: 0.8rem;
+  margin-top: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .integration-notice {
   background: var(--surface);
@@ -1105,7 +1153,6 @@ h3 {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-    padding-block: 15px 25px;
     gap: 0;
   }
   .main-navigation.is-open {
@@ -1194,7 +1241,6 @@ h3 {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-    padding-block: 15px 25px;
     gap: 0;
   }
   .main-navigation.is-open {
@@ -1223,9 +1269,6 @@ h3 {
   .hero h1 {
     font-size: clamp(2.7rem, 7.7vw, 4rem);
     max-width: 650px;
-  }
-  .hero-description {
-    max-width: 500px;
   }
   .hero-visual .placeholder-visual {
     aspect-ratio: 1.9;
@@ -1515,6 +1558,36 @@ h3 {
   .preview-notice {
     padding: 20px;
   }
+}
+.page-enter-active {
+  animation: content-enter 220ms ease-out;
+}
+#main > * {
+  animation: content-enter 220ms ease-out;
+}
+#main > .page-leave-active {
+  animation: none;
+}
+.page-leave-active {
+  transition: opacity 100ms ease-in;
+}
+.page-leave-from {
+  opacity: 1;
+  transform: none;
+}
+.page-leave-to {
+  opacity: 0;
+}
+@keyframes content-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes menu-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .header-menu.is-open { animation: menu-enter 160ms ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,

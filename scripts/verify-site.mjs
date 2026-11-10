@@ -8,7 +8,7 @@ if (!browserModule) throw new Error('Set PLAYWRIGHT_CORE_PATH to an installed pl
 const { chromium } = await import(pathToFileURL(browserModule).href)
 const browser = await chromium.launch({ headless: true })
 const base = process.env.SITE_URL || 'http://127.0.0.1:3000'
-const paths = ['/', '/projects', '/blog', '/about', '/contact', '/projects/pratinjau', '/blog/pratinjau']
+const paths = ['/', '/projects', '/blog', '/about', '/contact']
 const report = { pages: [], links: [], checks: [], consoleErrors: [] }
 await mkdir('docs/qa', { recursive: true })
 try {
@@ -28,7 +28,7 @@ try {
       assert.equal(overflow, false, `${path} at ${width}px has no overflow`)
       const content = await page.locator('main').innerText()
       assert.doesNotMatch(content, /Wavelength|EcoTrack|Bloom Finance|Nuxt Portfolio|trusted by|testimoni/i)
-      if (path.includes('pratinjau')) assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /noindex/)
+      assert.doesNotMatch(content, /\[[^\]]+\]|Placeholder visual|Pratinjau|Ilustrasi visual brand|menunggu informasi/i)
       report.pages.push({ path, width, status: response.status(), overflow })
     }
   }
@@ -48,7 +48,7 @@ try {
       }
     }
     // Click every visible link, including repeat destinations, and return to its source.
-    const visibleLinks = await page.locator('a[href]:not(.skip-link)').evaluateAll(items => items.filter(item => item.getClientRects().length).map((item, index) => ({ href: item.getAttribute('href'), index })))
+    const visibleLinks = await page.locator('a[href]:not(.skip-link)').evaluateAll(items => items.filter(item => item.getClientRects().length).map((item, index) => ({ href: item.getAttribute('href'), index })).filter(item => item.href.startsWith('/') || item.href.startsWith('#')))
     for (const item of visibleLinks) {
       await page.goto(base + path)
       const link = page.locator('a[href]:not(.skip-link)').filter({ visible: true }).nth(item.index)
@@ -57,7 +57,8 @@ try {
     }
   }
   report.links = [...checkedLinks]
-  report.checks.push('All visible links clicked; all internal destinations return 200')
+  for (const path of ['/projects/pratinjau', '/blog/pratinjau']) assert.equal((await page.request.get(base + path)).status(), 404)
+  report.checks.push('All visible internal links clicked; all internal destinations return 200')
   console.log('Links: passed')
 
   await page.goto(base)
@@ -84,39 +85,11 @@ try {
   report.checks.push('Mobile menu opens, Escape restores focus, navigation closes menu')
 
   await page.goto(base + '/contact')
-  const submit = page.getByRole('button', { name: 'Periksa isian (pratinjau)' })
-  await submit.click()
-  assert.equal(await page.locator('[aria-invalid="true"]').count(), 3)
-  assert.equal(await page.locator('#contact-name').evaluate(el => el === document.activeElement), true)
-  await page.getByLabel('Nama', { exact: false }).fill('Penguji')
-  await page.getByLabel('Email', { exact: false }).fill('email-salah')
-  await page.getByLabel('Pesan', { exact: false }).fill('Pesan uji pratinjau.')
-  await submit.click()
-  assert.equal(await page.locator('[aria-invalid="true"]').count(), 1)
-  await page.getByLabel('Email', { exact: false }).fill('penguji@example.com')
-  await page.getByLabel('Perusahaan', { exact: false }).fill('Perusahaan uji')
-  await page.getByLabel('Jenis pertanyaan', { exact: false }).selectOption('partnership')
-  const outgoing = []
-  page.on('request', request => { if (request.method() === 'POST') outgoing.push(request.url()) })
-  await submit.click()
-  assert.equal(await page.getByRole('button', { name: 'Memeriksa isian…' }).isDisabled(), true)
-  assert.equal(await page.locator('#contact-email').isDisabled(), true)
-  await page.getByText('Isian valid. Pesan belum dikirim.', { exact: true }).waitFor()
-  assert.equal(outgoing.length, 0)
-  assert.equal(await page.locator('.form-feedback').evaluate(el => el === document.activeElement), true)
-  await page.getByLabel('Pesan', { exact: false }).fill('Pesan uji yang diperbarui.')
-  assert.equal(await page.locator('.form-feedback').count(), 0)
-  report.checks.push('Required fields, invalid email, optional fields, loading, success and focus pass; no POST sent')
-  await page.evaluate(() => {
-    const original = window.setTimeout
-    window.setTimeout = (fn, delay, ...args) => {
-      if (delay === 450) throw new Error('Simulated validation failure')
-      return original(fn, delay, ...args)
-    }
-  })
-  await submit.click()
-  await page.getByText('Pemeriksaan isian gagal.', { exact: true }).waitFor()
-  report.checks.push('Failure state verified with controlled timer failure; no message sent')
+  assert.equal(await page.locator('form').count(), 0)
+  const expectedContacts = ['mailto:bagasuwaidha007@gmail.com', 'https://wa.me/6289616992877', 'https://www.threads.com/@goenalabs', 'https://www.instagram.com/goenalab/']
+  assert.deepEqual(await page.locator('.contact-channel').evaluateAll(items => items.map(item => item.getAttribute('href'))), expectedContacts)
+  assert.equal(await page.getByText('Pratinjau formulir', { exact: true }).count(), 0)
+  report.checks.push('Four direct contact links match supplied email, WhatsApp, Threads and Instagram; no demo form')
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.equal(await page.locator('.button').first().evaluate(el => getComputedStyle(el).transitionDuration), '0s')

@@ -186,10 +186,10 @@ export const articlePreview: ArticleContent = {
 };
 export const contact = {
   email: "bagasuwaidha007@gmail.com",
-  phone: "081227868290",
+  phone: "+62 896-1699-2877",
   address: null,
   social: {
-    thread: "@geonalabs",
-    instagram: "@geonalabs",
+    thread: "@goenalabs",
+    instagram: "@goenalab",
   },
 };

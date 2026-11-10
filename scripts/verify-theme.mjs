@@ -25,7 +25,7 @@ try {
     await page.waitForFunction(expected => document.documentElement.dataset.theme === expected, theme)
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 })
-      for (const path of ['/', '/projects', '/blog', '/about', '/contact', '/projects/pratinjau', '/blog/pratinjau']) {
+      for (const path of ['/', '/projects', '/blog', '/about', '/contact']) {
         await page.goto(base + path)
         assert.equal(await page.locator('html').getAttribute('data-theme'), theme)
         assert.equal(await toggle.isVisible(), true)
@@ -35,8 +35,8 @@ try {
     }
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(base + '/contact')
-    await page.getByRole('button', { name: 'Periksa isian (pratinjau)' }).click()
-    assert.equal(await page.locator('.field-error').count(), 3)
+    assert.equal(await page.locator('.contact-channel').count(), 4)
+    assert.equal(await page.locator('form').count(), 0)
     await page.screenshot({ path: `docs/qa/contact-${theme}.png`, fullPage: true })
     await page.setViewportSize({ width: 1440, height: 1000 })
     await page.goto(base)
@@ -45,6 +45,6 @@ try {
   await page.reload()
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light')
   assert.deepEqual(errors, [])
-  await writeFile('docs/qa/theme-results.json', JSON.stringify({ results, keyboard: 'PASS', persistence: 'PASS', fieldErrors: 'PASS', errors }, null, 2))
-  console.log(`${results.length} theme/viewport/route checks PASS; keyboard, persistence and error styles PASS`)
+  await writeFile('docs/qa/theme-results.json', JSON.stringify({ results, keyboard: 'PASS', persistence: 'PASS', contactLinks: 'PASS', errors }, null, 2))
+  console.log(`${results.length} theme/viewport/route checks PASS; keyboard, persistence and contact links PASS`)
 } finally { await browser.close() }

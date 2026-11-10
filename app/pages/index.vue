@@ -1,20 +1,38 @@
 <script setup lang="ts">
 import { company, projects, articles } from '~/data/site'
-usePageSeo('Home', 'Kenali Goena Labs, brand di bidang teknologi dan produk digital. Temukan profil, proyek, gagasan, dan ruang untuk terhubung.')
+import { publishedText } from '~/utils/publishedContent'
+usePageSeo('Software Development & Product Studio', 'Goena Labs mengembangkan website, aplikasi, sistem informasi, dan integrasi AI. Kenali pendekatan studio, portofolio proyek, dan peluang kolaborasi.')
 </script>
+
 <template>
   <div>
     <section class="container hero">
-      <div class="hero-copy"><p class="section-label">Teknologi &amp; produk digital</p><h1>{{ company.headline }}</h1><p class="hero-description">Goena Labs adalah brand di bidang teknologi dan produk digital. <span class="placeholder-inline">{{ company.focus }}</span></p><div class="button-group"><NuxtLink to="/projects" class="button">Lihat Proyek <span aria-hidden="true">↗</span></NuxtLink><NuxtLink to="/contact" class="button button-outline">Hubungi Kami</NuxtLink></div><p class="draft-note">Konten bertanda [kurung siku] menunggu informasi Goena Labs.</p></div>
-      <figure class="hero-visual"><img class="hero-visual-image" :src="company.heroVisual.src" :alt="company.heroVisual.alt" :width="company.heroVisual.width" :height="company.heroVisual.height" fetchpriority="high" decoding="async"><figcaption class="hero-visual-foot"><span>Goena Labs</span><span>Ilustrasi visual brand</span></figcaption></figure>
+      <div class="hero-copy">
+        <p class="section-label">Teknologi &amp; produk digital</p>
+        <h1>{{ publishedText(company.headline) || 'Goena Labs' }}</h1>
+        <p class="hero-description">Goena Labs adalah brand di bidang teknologi dan produk digital. <span v-if="publishedText(company.focus)" class="placeholder-inline">{{ publishedText(company.focus) }}</span></p>
+        <div class="button-group"><NuxtLink to="/projects" class="button">Lihat Proyek <span aria-hidden="true">↗</span></NuxtLink><NuxtLink to="/contact" class="button button-outline">Hubungi Kami</NuxtLink></div>
+      </div>
+      <figure v-if="company.heroVisual?.src" class="hero-visual"><img class="hero-visual-image" :src="company.heroVisual.src" :alt="company.heroVisual.alt" :width="company.heroVisual.width" :height="company.heroVisual.height" fetchpriority="high" decoding="async"></figure>
     </section>
-    <section class="intro-section container" aria-labelledby="intro-title"><p class="section-label">Kenali Goena Labs</p><div><h2 id="intro-title">Sebelum membahas proyek,<br>mari berkenalan.</h2><p class="placeholder-copy">{{ company.description }}</p><NuxtLink to="/about" class="text-link">Tentang Goena Labs <span aria-hidden="true">↗</span></NuxtLink></div></section>
-    <section class="work-section container" aria-labelledby="projects-title"><div class="section-heading"><div><p class="section-label">Pilihan karya</p><h2 id="projects-title">Proyek &amp; prosesnya.</h2></div><NuxtLink to="/projects" class="text-link">Semua proyek <span aria-hidden="true">↗</span></NuxtLink></div>
+    <section v-if="publishedText(company.description)" class="intro-section container" aria-labelledby="intro-title">
+      <p class="section-label">Kenali Goena Labs</p>
+      <div><h2 id="intro-title">Sebelum membahas proyek,<br>mari berkenalan.</h2><p class="placeholder-copy">{{ publishedText(company.description) }}</p><NuxtLink to="/about" class="text-link">Tentang Goena Labs <span aria-hidden="true">↗</span></NuxtLink></div>
+    </section>
+    <section class="work-section container" aria-labelledby="projects-title">
+      <div class="section-heading"><div><p class="section-label">Pilihan karya</p><h2 id="projects-title">Proyek &amp; prosesnya.</h2></div><NuxtLink to="/projects" class="text-link">Semua proyek <span aria-hidden="true">↗</span></NuxtLink></div>
       <ProjectList v-if="projects.length" :items="projects.slice(0, 3)" heading-level="h3" />
-      <template v-else><p class="muted">Proyek akan ditampilkan di sini. Berikut adalah ruang pratinjau, bukan proyek yang telah dikerjakan.</p><div class="draft-projects"><article v-for="n in 2" :key="n" :class="['draft-project', { 'draft-project-offset': n === 2 }]"><NuxtLink to="/projects/pratinjau" :aria-label="`Lihat contoh struktur proyek ${n}`"><PlaceholderVisual :label="`[Gambar Proyek ${n}]`" :variant="n === 1 ? 'light' : 'dark'" /></NuxtLink><div class="project-meta"><span>Placeholder proyek {{ n }}</span><span>Konten belum tersedia</span></div><h3>[Nama Proyek]</h3><p>[Ringkasan masalah atau tujuan proyek]</p><NuxtLink to="/projects/pratinjau" class="text-link">Lihat contoh struktur</NuxtLink></article></div></template>
+      <p v-else class="muted">Proyek akan ditampilkan di sini.</p>
     </section>
-    <section class="scope-section container" aria-labelledby="scope-title"><div><p class="section-label">Fokus studio</p><h2 id="scope-title">Apa yang kami kerjakan.</h2></div><div><p class="placeholder-copy">{{ company.services }}</p><p class="muted">Rincian layanan akan ditampilkan setelah informasinya tersedia.</p></div></section>
-    <section class="journal-section container" aria-labelledby="journal-title"><div class="section-heading"><div><p class="section-label">Dari blog</p><h2 id="journal-title">Catatan &amp; gagasan.</h2></div><NuxtLink to="/blog" class="text-link">Kunjungi Blog <span aria-hidden="true">↗</span></NuxtLink></div><div v-if="!articles.length" class="journal-empty"><span class="empty-mark" aria-hidden="true">[ ]</span><div><h3>Belum ada artikel yang dipublikasikan.</h3><p>Artikel Goena Labs akan hadir di ruang ini.</p></div><NuxtLink to="/blog/pratinjau" class="text-link">Pratinjau format artikel</NuxtLink></div><div v-else class="article-list"><article v-for="article in articles.slice(0, 3)" :key="article.slug"><h3><NuxtLink :to="`/blog/${article.slug}`">{{ article.title }}</NuxtLink></h3><p>{{ article.summary }}</p></article></div></section>
+    <section v-if="publishedText(company.services)" class="scope-section container" aria-labelledby="scope-title">
+      <div><p class="section-label">Fokus studio</p><h2 id="scope-title">Apa yang kami kerjakan.</h2></div>
+      <p class="placeholder-copy">{{ publishedText(company.services) }}</p>
+    </section>
+    <section class="journal-section container" aria-labelledby="journal-title">
+      <div class="section-heading"><div><p class="section-label">Dari blog</p><h2 id="journal-title">Catatan &amp; gagasan.</h2></div><NuxtLink to="/blog" class="text-link">Kunjungi Blog <span aria-hidden="true">↗</span></NuxtLink></div>
+      <div v-if="!articles.length" class="journal-empty"><div><h3>Belum ada artikel yang dipublikasikan.</h3><p>Artikel Goena Labs akan hadir di ruang ini.</p></div></div>
+      <div v-else class="article-list"><article v-for="article in articles.slice(0, 3)" :key="article.slug"><h3><NuxtLink :to="`/blog/${article.slug}`">{{ article.title }}</NuxtLink></h3><p>{{ publishedText(article.summary) }}</p></article></div>
+    </section>
     <ContactCta />
   </div>
 </template>

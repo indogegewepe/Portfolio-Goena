@@ -1,6 +1,38 @@
 <script setup lang="ts">
-usePageSeo('Contact Us', 'Hubungi Goena Labs untuk pertanyaan, rencana proyek, atau peluang kolaborasi. Formulir saat ini berupa pratinjau frontend.')
+import { contact } from '~/data/site'
+
+usePageSeo('Hubungi Kami', 'Hubungi Goena Labs melalui email, WhatsApp, Threads, atau Instagram untuk pertanyaan, rencana proyek, dan peluang kolaborasi.')
+
+const channels = [
+  { name: 'Email', value: contact.email, href: `mailto:${contact.email}`, action: 'Buka aplikasi email', external: false },
+  { name: 'WhatsApp', value: contact.phone, href: `https://wa.me/${contact.phone.replace(/\D/g, '')}`, action: 'Buka percakapan', external: true },
+  { name: 'Threads', value: contact.social.thread, href: `https://www.threads.com/${contact.social.thread}`, action: 'Lihat profil', external: true },
+  { name: 'Instagram', value: contact.social.instagram, href: `https://www.instagram.com/${contact.social.instagram.replace(/^@/, '')}/`, action: 'Lihat profil', external: true }
+]
 </script>
+
 <template>
-  <div class="container contact-page"><section class="contact-intro"><p class="section-label">Contact Us</p><h1>Mari mulai<br>percakapan.</h1><p>Ceritakan apa yang ingin Anda diskusikan bersama Goena Labs.</p><div class="contact-information"><h2>Kontak tim</h2><p class="placeholder-copy">bagasuwaidha007@gmail.com</p><p class="muted">Alamat email resmi akan ditampilkan setelah tersedia.</p></div><p class="contact-side-note">Punya rencana proyek, pertanyaan, atau gagasan kolaborasi? Anda bisa mulai dengan menuliskannya di sini.</p></section><ContactForm /></div>
+  <div class="container contact-page">
+    <section class="contact-intro">
+      <p class="section-label">Hubungi Kami</p>
+      <h1>Mari mulai<br>percakapan.</h1>
+      <p>Punya rencana proyek, pertanyaan, atau gagasan kolaborasi? Pilih kanal yang paling nyaman untuk menghubungi Goena Labs.</p>
+      <p class="muted">Email membuka aplikasi email Anda. WhatsApp dan media sosial terbuka di tab baru; pesan dikirim melalui kanal yang Anda pilih.</p>
+    </section>
+    <section class="contact-channels" aria-label="Pilihan kontak Goena Labs">
+      <a
+        v-for="channel in channels"
+        :key="channel.name"
+        class="contact-channel"
+        :href="channel.href"
+        :target="channel.external ? '_blank' : undefined"
+        :rel="channel.external ? 'noopener noreferrer' : undefined"
+        :aria-label="`${channel.name}: ${channel.value}. ${channel.action}${channel.external ? ' (tab baru)' : ''}`"
+      >
+        <span class="contact-channel-name">{{ channel.name }}</span>
+        <span class="contact-channel-value">{{ channel.value }}</span>
+        <span class="contact-channel-action">{{ channel.action }}<span aria-hidden="true"> {{ channel.external ? '↗' : '→' }}</span></span>
+      </a>
+    </section>
+  </div>
 </template>
