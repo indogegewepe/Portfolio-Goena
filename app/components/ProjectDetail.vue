@@ -2,7 +2,9 @@
 import type { ProjectContent } from '~/data/site'
 import { publishedText, publishedSections } from '~/utils/publishedContent'
 const props = defineProps<{ project: ProjectContent }>()
-const sections = computed(() => publishedSections(props.project.sections))
+const sections = computed(() => props.project.sections
+  .filter(section => publishedSections([section]).length || section.items?.length || section.steps?.length)
+  .map(section => ({ ...section, title: publishedText(section.title), body: publishedText(section.body) })))
 const role = computed(() => publishedText(props.project.role))
 </script>
 
@@ -20,6 +22,9 @@ const role = computed(() => publishedText(props.project.role))
         <template v-if="role">
           <h2>{{ project.roleLabel || 'Peran Goena Labs' }}</h2>
           <p>{{ role }}</p>
+          <p v-if="project.roleDescription">
+            {{ project.roleDescription }}
+          </p>
         </template>
         <template v-if="project.technology?.length">
           <h2>Teknologi</h2>
@@ -34,7 +39,45 @@ const role = computed(() => publishedText(props.project.role))
       <div v-if="sections.length" class="reading-body">
         <section v-for="section in sections" :key="section.title">
           <h2>{{ section.title }}</h2>
-          <p>{{ section.body }}</p>
+          <h3 v-if="section.subheading">
+            {{ section.subheading }}
+          </h3>
+          <p v-if="section.body">
+            {{ section.body }}
+          </p>
+          <p v-if="section.listIntro">
+            {{ section.listIntro }}
+          </p>
+          <ul v-if="section.items?.length">
+            <li
+              v-for="item in section.items"
+              :key="item"
+            >
+              {{ item }}
+            </li>
+          </ul>
+          <ol v-if="section.steps?.length">
+            <li
+              v-for="step in section.steps"
+              :key="step.title"
+            >
+              <strong>{{ step.title }}</strong>
+              <ul>
+                <li
+                  v-for="item in step.items"
+                  :key="item"
+                >
+                  {{ item }}
+                </li>
+              </ul>
+            </li>
+          </ol>
+          <p v-if="section.closing">
+            {{ section.closing }}
+          </p>
+          <blockquote v-if="section.quote">
+            <p><strong>{{ section.quote }}</strong></p>
+          </blockquote>
         </section>
       </div>
     </div>

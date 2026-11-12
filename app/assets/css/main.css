@@ -850,6 +850,32 @@ h3 {
 .article-detail {
   max-width: 860px;
 }
+.project-detail-body .reading-body h3 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+.project-detail-body .reading-body ul,
+.project-detail-body .reading-body ol {
+  padding-left: 1.5rem;
+  margin: 15px 0 20px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+.project-detail-body .reading-body ul {
+  list-style: disc;
+}
+.project-detail-body .reading-body ol {
+  list-style: decimal;
+}
+.project-detail-body .reading-body li + li {
+  margin-top: 8px;
+}
+.project-detail-body .reading-body blockquote {
+  border-left: 3px solid var(--muted);
+  padding-left: 20px;
+  margin-top: 30px;
+}
 .article-detail > .reading-body {
   margin: 20px auto 0;
 }

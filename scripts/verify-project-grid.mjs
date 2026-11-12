@@ -19,7 +19,7 @@ try {
         for (const path of ['/', '/projects']) {
           await page.goto(base + path)
           const cards = page.locator('.project-card')
-          assert.equal(await cards.count(), path === '/' ? 3 : 15)
+          assert.equal(await cards.count(), path === '/' ? 3 : 16)
           assert.equal(await cards.locator('a[href="/projects/rd-erp"]').count(), 0)
           assert.equal(await page.locator('.project-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), width >= 1100 ? 3 : width >= 700 ? 2 : 1)
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
@@ -116,6 +116,6 @@ try {
     await context.close()
   }
   assert.deepEqual(errors, [])
-  await writeFile('docs/qa/project-grid-results.json', JSON.stringify({ results, detailLinks: '15 destinations opened by keyboard and touch', reducedMotion: 'PASS', errors }, null, 2))
-  console.log(`PASS: ${results.length} page/theme/viewport/input combinations; 15 links via keyboard and touch; reduced motion`)
+  await writeFile('docs/qa/project-grid-results.json', JSON.stringify({ results, detailLinks: '16 destinations opened by keyboard and touch', reducedMotion: 'PASS', errors }, null, 2))
+  console.log(`PASS: ${results.length} page/theme/viewport/input combinations; 16 links via keyboard and touch; reduced motion`)
 } finally { await browser.close() }

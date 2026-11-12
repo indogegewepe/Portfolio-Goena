@@ -1,4 +1,5 @@
 import { portfolioProjects } from "./portfolio-projects";
+import { jelajahNusantara } from './jelajah-nusantara'
 
 export const navigation = [
   { label: "Home", to: "/" },
@@ -35,13 +36,23 @@ export interface ProjectContent {
   title: string;
   summary: string;
   role: string;
+  roleDescription?: string
   attribution?: string;
   roleLabel?: string;
   source?: { label: string; url: string };
   technology?: string[];
   image?: { src: string; alt: string };
   url?: string;
-  sections: { title: string; body: string }[];
+  sections: {
+    title: string
+    body: string
+    subheading?: string
+    listIntro?: string
+    items?: string[]
+    closing?: string
+    steps?: { title: string, items: string[] }[]
+    quote?: string
+  }[]
 }
 export interface ArticleContent {
   slug: string;
@@ -60,6 +71,8 @@ export const projects: ProjectContent[] = [
     summary:
       "Aplikasi kasir Android untuk membantu pemilik usaha kuliner mengelola transaksi, menu, keuangan, dan laporan usaha dalam satu aplikasi yang praktis.",
     role: "Founder, Product Developer & Software Engineer",
+    attribution: 'Produk Goena Labs',
+    roleLabel: 'Peran Goena Labs',
     technology: [
       "Android",
       "Local-First Architecture",
@@ -90,6 +103,7 @@ export const projects: ProjectContent[] = [
       },
     ],
   },
+  jelajahNusantara,
   ...portfolioProjects,
 ];
 export const articles: ArticleContent[] = [
