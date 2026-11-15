@@ -402,6 +402,14 @@ h3 {
   margin-block: 20px;
   overflow-wrap: anywhere;
 }
+.link-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  font-size: 1.125rem;
+  vertical-align: -0.125em;
+}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -563,6 +571,7 @@ h3 {
 }
 .footer-top nav a {
   display: inline-flex;
+  gap: 8px;
   min-height: 44px;
   align-items: center;
 }
@@ -991,6 +1000,9 @@ h3 {
   background: var(--surface);
 }
 .contact-channel-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.8rem;
   color: var(--muted);
 }
@@ -1002,6 +1014,9 @@ h3 {
   overflow-wrap: anywhere;
 }
 .contact-channel-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.8rem;
   margin-top: 4px;
   text-decoration: underline;

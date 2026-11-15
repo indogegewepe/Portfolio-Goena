@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { articles } from '~/data/site'
 import { publishedText } from '~/utils/publishedContent'
-usePageSeo('Artikel Teknologi & Produk Digital', 'Baca artikel Goena Labs tentang pengembangan software, integrasi AI, digitalisasi UMKM, dan pemanfaatan teknologi untuk kebutuhan bisnis.')
+usePageSeo('Artikel Teknologi & Produk Digital', 'Baca gagasan Goena Labs tentang website, aplikasi, pencatatan usaha, dan alat bantu untuk pekerjaan sehari-hari.')
 </script>
 
 <template>

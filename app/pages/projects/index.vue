@@ -8,7 +8,7 @@ usePageSeo('Proyek & Portofolio', 'Jelajahi portofolio website, aplikasi, dan me
     <section class="container page-heading">
       <p class="section-label">Projects</p>
       <h1>Karya, konteks,<br>dan proses.</h1>
-      <p>Pilihan proyek dan pengalaman pengembangan, termasuk karya profesional dan proyek mandiri Bagas Uwaidha. Kontribusi dan sumber informasi dicantumkan pada masing-masing proyek.</p>
+      <p>Kenali website, aplikasi, dan media pembelajaran yang pernah dikerjakan, beserta kebutuhan yang melatarbelakangi dan hasilnya. Setiap proyek mencantumkan peran dan sumber informasinya.</p>
     </section>
     <section class="container listing-section" aria-label="Daftar proyek">
       <ProjectList v-if="projects.length" :items="projects" />

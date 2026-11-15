@@ -7,7 +7,7 @@ const sections = computed(() => publishedSections(props.article.sections))
 
 <template>
   <article class="container detail-page article-detail">
-    <NuxtLink to="/blog" class="text-link">← Kembali ke Blog</NuxtLink>
+    <NuxtLink to="/blog" class="text-link"><Icon name="lucide:arrow-left" class="link-icon" aria-hidden="true" /> Kembali ke Blog</NuxtLink>
     <header class="detail-heading">
       <p v-if="publishedText(article.category)" class="section-label">{{ publishedText(article.category) }}</p>
       <h1>{{ publishedText(article.title) }}</h1>
@@ -16,6 +16,6 @@ const sections = computed(() => publishedSections(props.article.sections))
     </header>
     <img v-if="article.image" class="detail-cover" :src="article.image.src" :alt="article.image.alt" width="1200" height="720" fetchpriority="high">
     <div v-if="sections.length" class="reading-body"><section v-for="section in sections" :key="section.title"><h2>{{ section.title }}</h2><p>{{ section.body }}</p></section></div>
-    <div class="article-end"><p>Terima kasih sudah membaca.</p><NuxtLink to="/blog" class="text-link">Kembali ke semua artikel</NuxtLink></div>
+    <div class="article-end"><p>Terima kasih sudah membaca.</p><NuxtLink to="/blog" class="text-link"><Icon name="lucide:arrow-left" class="link-icon" aria-hidden="true" /> Kembali ke semua artikel</NuxtLink></div>
   </article>
 </template>

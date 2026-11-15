@@ -5,7 +5,7 @@ import { navigation } from '~/data/site'
   <footer class="site-footer">
     <div class="container footer-top">
       <div><NuxtLink to="/" class="wordmark" aria-label="Goena Labs, beranda">goena<span>labs</span><span class="wordmark-period">.</span></NuxtLink><p>Teknologi &amp; produk digital.</p><p><a href="https://bagasuwaidha.my.id">Portofolio Bagas Uwaidha</a></p></div>
-      <nav aria-label="Navigasi footer"><NuxtLink v-for="item in navigation" :key="item.to" :to="item.to">{{ item.label }}</NuxtLink></nav>
+      <nav aria-label="Navigasi footer"><NuxtLink v-for="item in navigation" :key="item.to" :to="item.to">{{ item.label }}<Icon v-if="item.to === '/contact'" name="lucide:phone" class="link-icon" aria-hidden="true" /></NuxtLink></nav>
     </div>
     <div class="container footer-bottom"><span>© {{ new Date().getFullYear() }} Goena Labs</span><span>Profil, proyek, dan gagasan.</span><a href="#main">Kembali ke atas ↑</a></div>
   </footer>

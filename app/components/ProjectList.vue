@@ -24,7 +24,6 @@ const instanceId = useId()
             </div>
             <div class="project-card-info">
               <p :id="`${instanceId}-${project.slug}-summary`" class="project-card-summary">{{ publishedText(project.summary) }}</p>
-              <p v-if="project.technology?.length" class="project-card-technology">{{ project.technology.join(' / ') }}</p>
               <span class="project-card-action">Baca detail proyek</span>
             </div>
         </div>

@@ -10,7 +10,7 @@ const role = computed(() => publishedText(props.project.role))
 
 <template>
   <article class="container detail-page">
-    <NuxtLink to="/projects" class="text-link">← Kembali ke Projects</NuxtLink>
+    <NuxtLink to="/projects" class="text-link"><Icon name="lucide:arrow-left" class="link-icon" aria-hidden="true" /> Kembali ke Projects</NuxtLink>
     <header class="detail-heading">
       <p class="section-label">{{ project.attribution || 'Detail proyek' }}</p>
       <h1>{{ project.title }}</h1>
@@ -25,10 +25,6 @@ const role = computed(() => publishedText(props.project.role))
           <p v-if="project.roleDescription">
             {{ project.roleDescription }}
           </p>
-        </template>
-        <template v-if="project.technology?.length">
-          <h2>Teknologi</h2>
-          <p>{{ project.technology.join(', ') }}</p>
         </template>
         <a v-if="project.url" :href="project.url" class="text-link" target="_blank" rel="noopener noreferrer">Buka tautan proyek</a>
         <template v-if="project.source">

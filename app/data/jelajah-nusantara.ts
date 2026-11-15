@@ -6,19 +6,9 @@ export const jelajahNusantara: ProjectContent = {
   summary: 'Platform digital untuk mengenalkan kekayaan budaya, kuliner, destinasi, pengalaman, dan tradisi dari seluruh provinsi di Indonesia.',
   attribution: 'Produk Goena Labs',
   roleLabel: 'Peran Goena Labs',
-  role: 'Founder, Product Developer & Software Engineer',
-  roleDescription: 'Goena Labs berperan dalam merancang, mengembangkan, dan mengkurasi aplikasi Jelajah Nusantara—platform digital untuk mengenalkan kekayaan budaya, kuliner, destinasi, pengalaman, dan tradisi dari seluruh provinsi di Indonesia.',
-  technology: [
-    'React',
-    'TypeScript',
-    'Vite',
-    'Progressive Web App (PWA)',
-    'Local Storage',
-    'Responsive Web Design',
-    'Data terstruktur berbasis provinsi',
-    'Peta interaktif',
-    'Trip Planner lokal'
-  ],
+  role: 'Pendiri, perancang, dan pengembang aplikasi',
+  roleDescription: 'Goena Labs merancang dan mengembangkan aplikasi, serta memilih dan memeriksa informasi budaya dan perjalanan yang disajikan.',
+
   url: 'https://nusantara.bagasuwaidha.my.id',
   image: {
     src: '/projects/jelajah nusantara.png',
@@ -44,42 +34,42 @@ export const jelajahNusantara: ProjectContent = {
       listIntro: 'Tantangan utama:',
       items: [
         'memastikan objek berasal dari provinsi yang tepat.',
-        'menghindari data duplikat.',
-        'membedakan fakta, kurasi, contoh, dan data yang belum terverifikasi.',
+        'menghindari informasi yang tercatat lebih dari sekali.',
+        'membedakan fakta, kurasi, contoh, dan informasi yang belum diperiksa.',
         'menemukan sumber resmi untuk setiap informasi.',
         'memastikan gambar benar-benar menampilkan objek yang dijelaskan.',
-        'memeriksa lisensi dan atribusi gambar.',
-        'menjaga struktur data tetap konsisten.',
-        'menyajikan informasi kompleks dalam antarmuka yang mudah dipahami.'
+        'memeriksa izin penggunaan dan mencantumkan sumber gambar.',
+        'menata informasi dengan cara yang seragam.',
+        'menyajikan informasi yang beragam dalam tampilan yang mudah dipahami.'
       ]
     },
     {
       title: 'Pendekatan',
-      body: 'Goena Labs menggunakan pendekatan bertahap dan berbasis verifikasi:',
+      body: 'Goena Labs menyusun aplikasi secara bertahap dengan memeriksa informasi dan gambar yang digunakan:',
       steps: [
         {
-          title: 'Membangun struktur data provinsi',
+          title: 'Mengelompokkan informasi per provinsi',
           items: ['destinasi.', 'budaya dan warisan.', 'kuliner.', 'pengalaman.', 'acara.']
         },
         {
           title: 'Mengutamakan sumber terpercaya',
-          items: ['situs pemerintah.', 'lembaga kebudayaan.', 'UNESCO.', 'Wikimedia Commons dengan lisensi yang jelas.']
+          items: ['situs pemerintah.', 'lembaga kebudayaan.', 'UNESCO.', 'Wikimedia Commons dengan izin penggunaan yang jelas.']
         },
         {
-          title: 'Melakukan audit data',
-          items: ['memeriksa ID duplikat.', 'memeriksa relasi antaritem.', 'memeriksa koordinat.', 'memeriksa status verifikasi.', 'menandai data yang belum memiliki sumber.']
+          title: 'Memeriksa informasi',
+          items: ['mencari catatan yang berulang.', 'memeriksa hubungan antarinformasi.', 'memeriksa lokasi pada peta.', 'memastikan informasi sudah diperiksa.', 'menandai informasi yang belum memiliki sumber.']
         },
         {
-          title: 'Melakukan audit media',
-          items: ['memeriksa URL rusak.', 'memeriksa relevansi gambar.', 'mencatat sumber, lisensi, dan atribusi.', 'menghindari penggunaan gambar yang sama untuk objek berbeda.']
+          title: 'Memeriksa gambar dan sumbernya',
+          items: ['memeriksa tautan yang tidak dapat dibuka.', 'memastikan gambar sesuai dengan keterangannya.', 'mencatat sumber dan izin penggunaan gambar.', 'menghindari penggunaan gambar yang sama untuk objek berbeda.']
         },
         {
           title: 'Membangun pengalaman eksplorasi',
-          items: ['peta interaktif.', 'halaman detail provinsi.', 'filter kategori.', 'galeri budaya dan destinasi.', 'Trip Planner berbasis perangkat.']
+          items: ['peta interaktif.', 'halaman rincian provinsi.', 'pilihan berdasarkan kategori.', 'galeri budaya dan destinasi.', 'perencana perjalanan yang tersimpan di perangkat pengguna.']
         },
         {
-          title: 'Menunda fitur AI sampai fondasi data siap',
-          items: ['AI tidak boleh mengarang objek, harga, jam buka, rute, atau status acara.', 'rekomendasi harus mengacu pada item yang sudah ada dan tervalidasi.']
+          title: 'Menyiapkan informasi sebelum menambah saran perjalanan',
+          items: ['fitur saran perjalanan dengan kecerdasan buatan ditunda sampai informasi siap.', 'saran nantinya harus mengacu pada informasi yang sudah diperiksa, termasuk tempat, harga, jam buka, rute, dan acara.']
         }
       ]
     },
@@ -90,11 +80,11 @@ export const jelajahNusantara: ProjectContent = {
         'Terbentuk aplikasi web Jelajah Nusantara yang mencakup 38 provinsi Indonesia.',
         'Pengguna dapat menjelajahi budaya, destinasi, kuliner, pengalaman, dan acara berdasarkan provinsi.',
         'Tersedia peta interaktif untuk membantu pengguna menemukan wilayah dan konten terkait.',
-        'Tersedia Trip Planner untuk menyusun rencana perjalanan secara lokal di perangkat.',
-        'Aplikasi dapat digunakan sebagai PWA.',
-        'Struktur data memiliki penanda status seperti verified, curated, example, dan unverified.',
-        'Proses audit menemukan dan memperbaiki sejumlah masalah data, termasuk duplikasi objek dan media yang tidak relevan.',
-        'Fondasi data dan media disiapkan agar pengembangan fitur rekomendasi dapat dilakukan dengan lebih aman dan terukur.'
+        'Tersedia perencana perjalanan yang menyimpan rencana di perangkat pengguna.',
+        'Aplikasi dapat dipasang dari peramban.',
+        'Informasi dibedakan berdasarkan status pemeriksaannya, termasuk informasi yang sudah diperiksa, hasil kurasi, contoh, dan yang belum diperiksa.',
+        'Pemeriksaan menemukan dan memperbaiki sejumlah catatan yang berulang dan gambar yang tidak sesuai.',
+        'Informasi dan gambar terus diperiksa sebagai persiapan untuk pengembangan saran perjalanan.'
       ],
       quote: 'Jelajah Nusantara membantu pengguna menemukan kekayaan budaya Indonesia dan menyusun rencana perjalanan berbasis provinsi melalui informasi yang terstruktur, bersumber, dan terus dikurasi.'
     }

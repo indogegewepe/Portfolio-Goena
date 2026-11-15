@@ -1,5 +1,6 @@
 import { portfolioProjects } from "./portfolio-projects";
 import { jelajahNusantara } from './jelajah-nusantara'
+import { privatKu } from './privatku'
 
 export const navigation = [
   { label: "Home", to: "/" },
@@ -16,19 +17,19 @@ export const company = {
     width: 1408,
     height: 768
   },
-  headline: "Building Technology That Moves Businesses Forward.",
+  headline: "Website dan aplikasi untuk mendukung usaha Anda.",
   description:
-    "GoenaLabs adalah software development dan product studio yang berfokus pada pengembangan solusi digital untuk membantu bisnis berkembang. Kami menggabungkan software engineering, riset, dan pemanfaatan artificial intelligence untuk membangun website, aplikasi, sistem informasi, serta produk digital yang relevan dengan kebutuhan nyata.",
+    "Goena Labs merancang dan mengembangkan website serta aplikasi untuk bisnis, UMKM, dan organisasi. Kami berangkat dari kebutuhan sehari-hari, mulai dari mengenalkan usaha, mencatat transaksi, hingga mengelola pekerjaan.",
   focus:
-    "Software Engineering, AI Integration, and Digital Innovation for Real-World Business Needs.",
+    "Dari mengenalkan usaha hingga merapikan pencatatan dan pekerjaan sehari-hari.",
   mission:
-    "Membantu bisnis, UMKM, dan organisasi memanfaatkan teknologi secara efektif melalui solusi digital yang praktis, terukur, dan berkelanjutan.",
+    "Membantu bisnis, UMKM, dan organisasi menggunakan website serta aplikasi sesuai kebutuhan dan kemampuan usahanya.",
   principles:
-    "Kami percaya teknologi harus menyelesaikan masalah nyata. Setiap solusi dibangun dengan mempertimbangkan kebutuhan pengguna, kualitas teknis, kemudahan penggunaan, keamanan, dan keberlanjutan pengembangan.",
+    "Kami mengutamakan kebutuhan orang yang akan menggunakan hasil pekerjaan kami. Kemudahan penggunaan, keamanan, dan perawatan menjadi pertimbangan sejak awal.",
   approach:
-    "Kami memulai setiap proyek dengan memahami kebutuhan dan permasalahan klien, melakukan analisis serta riset, merancang solusi, mengembangkan dan menguji sistem, kemudian melakukan deployment dan pemeliharaan. Setiap keputusan teknis didasarkan pada kebutuhan proyek, bukan sekadar mengikuti tren.",
+    "Kami mendengarkan kebutuhan klien, mempelajari kegiatan usahanya, lalu merancang dan membuat website atau aplikasi yang sesuai. Sebelum digunakan, hasilnya diperiksa bersama. Kami juga membantu peluncuran dan perawatan setelahnya.",
   services:
-    "Kami mengembangkan website dan aplikasi, sistem informasi, digitalisasi UMKM, integrasi AI, automasi proses bisnis, redesign dan maintenance website, serta software custom sesuai kebutuhan.",
+    "Kami membuat website dan aplikasi sesuai kebutuhan usaha, membantu pencatatan dan pengelolaan pekerjaan, serta memperbarui tampilan dan merawat website yang sudah ada.",
 };
 
 export interface ProjectContent {
@@ -40,7 +41,6 @@ export interface ProjectContent {
   attribution?: string;
   roleLabel?: string;
   source?: { label: string; url: string };
-  technology?: string[];
   image?: { src: string; alt: string };
   url?: string;
   sections: {
@@ -65,23 +65,18 @@ export interface ArticleContent {
   sections: { title: string; body: string }[];
 }
 export const projects: ProjectContent[] = [
+  privatKu,
   {
     slug: "warungku",
     title: "WarungKu — Teman Usaha Anda",
     summary:
       "Aplikasi kasir Android untuk membantu pemilik usaha kuliner mengelola transaksi, menu, keuangan, dan laporan usaha dalam satu aplikasi yang praktis.",
-    role: "Founder, Product Developer & Software Engineer",
+    role: "Pendiri, perancang, dan pengembang aplikasi",
     attribution: 'Produk Goena Labs',
     roleLabel: 'Peran Goena Labs',
-    technology: [
-      "Android",
-      "Local-First Architecture",
-      "Excel Reporting",
-      "Offline Data Management",
-    ],
     image: {
       src: "/img/Gambar fitur Gratis.png",
-      alt: "WarungKu Android Point of Sale Application",
+      alt: "Tampilan aplikasi kasir WarungKu",
     },
     url: "https://warungku.bagasuwaidha.my.id",
     sections: [
@@ -95,7 +90,7 @@ export const projects: ProjectContent[] = [
       },
       {
         title: "Pendekatan",
-        body: "Mengembangkan aplikasi Android dengan pendekatan local-first. Data transaksi dan operasional disimpan di perangkat pengguna. Fitur mencakup pencatatan penjualan, pengelolaan menu, pengeluaran, piutang pelanggan, laporan Excel, riwayat transaksi, serta pembuatan dan pembagian struk digital.",
+        body: "WarungKu menyimpan catatan usaha di perangkat pengguna agar tetap dapat digunakan tanpa internet. Pemilik usaha dapat mencatat penjualan, mengelola menu, memantau pengeluaran dan piutang, mengunduh laporan, serta membuat dan membagikan struk.",
       },
       {
         title: "Hasil",
@@ -111,13 +106,13 @@ export const articles: ArticleContent[] = [
     slug: "digitalisasi-umkm-tidak-harus-mahal",
     title: "Digitalisasi UMKM Tidak Harus Mahal: Mulai dari Masalah yang Tepat",
     summary:
-      "Digitalisasi bisnis bukan tentang menggunakan teknologi sebanyak mungkin. Pelajari bagaimana UMKM dapat memulai transformasi digital melalui solusi sederhana yang benar-benar membantu operasional.",
+      "Mulai dari kebutuhan usaha Anda: mencatat penjualan, mengelola pelanggan, atau menyusun laporan. Artikel ini membahas cara memilih alat bantu yang sesuai dan menggunakannya secara bertahap.",
     author: "GoenaLabs",
     date: "2026-11-10",
-    category: "Digital Transformation",
+    category: "Pengelolaan usaha",
     image: {
       src: "/img/Digital Transformasi.jpg",
-      alt: "Digital transformation for small and medium businesses",
+      alt: "Ilustrasi penggunaan aplikasi untuk usaha kecil",
     },
     sections: [
       {
@@ -126,11 +121,11 @@ export const articles: ArticleContent[] = [
       },
       {
         title: "Pilih teknologi yang sesuai",
-        body: "Tidak semua bisnis membutuhkan sistem yang kompleks. Website sederhana, aplikasi kasir, sistem informasi, atau automasi pekerjaan administratif dapat menjadi langkah awal yang memberikan manfaat nyata.",
+        body: "Website sederhana, aplikasi kasir, atau alat bantu pencatatan bisa menjadi langkah awal. Pilih berdasarkan pekerjaan yang paling membutuhkan bantuan.",
       },
       {
         title: "Bangun secara bertahap",
-        body: "Transformasi digital sebaiknya dilakukan secara bertahap. Mulai dari kebutuhan paling penting, evaluasi hasil implementasi, kemudian kembangkan sistem berdasarkan pertumbuhan bisnis.",
+        body: "Mulai dari kebutuhan paling penting, periksa apakah alat yang dipilih membantu pekerjaan, lalu sesuaikan penggunaannya seiring pertumbuhan usaha.",
       },
       {
         title: "Teknologi sebagai investasi",
@@ -140,32 +135,32 @@ export const articles: ArticleContent[] = [
   },
   {
     slug: "ai-dalam-pengembangan-software",
-    title: "AI dalam Software Development: Lebih dari Sekadar Chatbot",
+    title: "Kecerdasan buatan untuk membantu pekerjaan usaha",
     summary:
-      "Artificial Intelligence membuka peluang baru dalam pengembangan software, mulai dari integrasi layanan cerdas hingga automasi proses bisnis dan pengolahan data.",
+      "Kecerdasan buatan dapat membantu menjawab pertanyaan pelanggan, mengolah dokumen, dan mengurangi pekerjaan berulang. Penggunaannya perlu disesuaikan dengan kebutuhan usaha dan tetap diperiksa.",
     author: "GoenaLabs",
     date: "2026-11-10",
-    category: "Artificial Intelligence",
+    category: "Kecerdasan buatan",
     image: {
       src: "/img/AI dalam Software Development.jpg",
-      alt: "Artificial intelligence integrated into software development",
+      alt: "Ilustrasi kecerdasan buatan sebagai alat bantu kerja",
     },
     sections: [
       {
-        title: "Perubahan cara membangun software",
-        body: "Artificial Intelligence mengubah cara developer merancang dan mengembangkan aplikasi. AI dapat membantu analisis kebutuhan, pembuatan dokumentasi, pengujian, hingga pengembangan fitur yang lebih cerdas.",
+        title: "Membantu persiapan pekerjaan",
+        body: "Kecerdasan buatan dapat membantu tim merangkum kebutuhan, menulis panduan, dan memeriksa pekerjaan saat membuat aplikasi. Tim tetap perlu menilai ketepatan hasilnya.",
       },
       {
-        title: "Integrasi AI dalam sistem bisnis",
-        body: "AI dapat diintegrasikan ke dalam sistem yang sudah digunakan bisnis. Contohnya adalah customer support otomatis, pengolahan dokumen, klasifikasi data, rekomendasi produk, dan automasi pekerjaan administratif.",
+        title: "Kegunaan dalam kegiatan usaha",
+        body: "Usaha dapat menggunakan kecerdasan buatan untuk membantu menjawab pertanyaan pelanggan, merangkum dokumen, mengelompokkan catatan, dan menyarankan produk. Pilihan penggunaannya bergantung pada kebutuhan usaha.",
       },
       {
-        title: "Pentingnya pendekatan engineering",
-        body: "Implementasi AI bukan hanya tentang menghubungkan aplikasi ke model AI. Sistem tetap membutuhkan validasi data, pengelolaan akses, keamanan, monitoring, penanganan kesalahan, dan evaluasi hasil.",
+        title: "Hasil tetap perlu diperiksa",
+        body: "Tim perlu memeriksa kebenaran informasi, menentukan siapa yang boleh mengakses data, dan menjaga keamanannya. Jika hasilnya keliru, harus ada cara untuk memperbaikinya.",
       },
       {
-        title: "Membangun solusi yang relevan",
-        body: "Teknologi AI sebaiknya diterapkan ketika memberikan manfaat yang terukur. Fokus utama bukan membuat sistem terlihat canggih, melainkan menyelesaikan permasalahan pengguna secara efektif dan berkelanjutan.",
+        title: "Memilih penggunaan yang bermanfaat",
+        body: "Gunakan kecerdasan buatan ketika manfaatnya bagi pekerjaan sudah jelas. Periksa apakah penggunaannya membantu menyelesaikan kebutuhan usaha dan dapat dirawat dalam jangka panjang.",
       },
     ],
   },

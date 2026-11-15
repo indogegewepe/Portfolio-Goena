@@ -16,7 +16,7 @@ export function usePageSeo(title: string, description: string, options: PageSeoO
   const fullTitle = `${cleanTitle} | Goena Labs`
   const canonical = computed(() => siteUrl(config.public.siteUrl, route.path.replace(/\/+$/, '') || '/'))
   const image = siteUrl(config.public.siteUrl, options.image?.src || '/og/goena-labs.jpg')
-  const imageAlt = options.image?.alt || 'Goena Labs, software development dan product studio'
+  const imageAlt = options.image?.alt || 'Goena Labs, studio pembuat website dan aplikasi'
 
   useHead(() => ({ link: [{ key: 'canonical', rel: 'canonical', href: canonical.value }] }))
   useSeoMeta({
