@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_CORE_PATH).href)
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE_PATH })
 const base = process.env.SITE_URL || 'http://127.0.0.1:3000'
 const results = []
 try {
@@ -25,7 +25,7 @@ try {
     })
     const sitemap = await (await page.request.get(base + '/sitemap.xml')).text()
     const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(match[1]).pathname)
-    assert.equal(paths.length, 22)
+    assert.equal(paths.length, 24)
     for (const path of paths) {
       await page.goto(base + path)
       // Headless Chromium can defer its first paint until a capture is requested.
@@ -43,14 +43,14 @@ try {
     }
     await page.goto(base)
     await page.waitForTimeout(280)
-    if (scenario.width < 1101) {
+    if (scenario.width < 1024) {
       const header = await page.locator('.site-header').boundingBox()
       await page.locator('.menu-button').click()
       await page.waitForTimeout(180)
       assert.deepEqual(await page.locator('.site-header').boundingBox(), header)
-      assert.equal(await page.locator('.header-menu').evaluate(el => getComputedStyle(el).animationName), scenario.reduce ? 'none' : 'menu-enter')
+      assert.equal(await page.locator('.mobile-sheet').evaluate(el => getComputedStyle(el).animationName), scenario.reduce ? 'none' : 'sheet-enter')
     }
-    await page.locator('.site-header a[href="/projects"]').click()
+    await page.locator('.site-header a[href="/projects"]').filter({ visible: true }).first().click()
     await page.waitForURL(base + '/projects')
     await page.waitForTimeout(400)
     const transitions = await page.evaluate(() => window.motionEvents)

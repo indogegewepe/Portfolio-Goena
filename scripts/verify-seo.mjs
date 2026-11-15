@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_CORE_PATH).href)
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE_PATH })
 const base = process.env.SITE_URL || 'http://127.0.0.1:3000'
 const origin = process.env.SITE_ORIGIN || 'https://goenalabs.bagasuwaidha.my.id'
 const results = []
@@ -18,8 +18,8 @@ try {
     if (doc.querySelector('parsererror')) throw new Error('Invalid sitemap XML')
     return [...doc.querySelectorAll('loc')].map(el => el.textContent)
   }, xml)
-  assert.equal(urls.length, 22)
-  assert.equal(new Set(urls).size, 22)
+  assert.equal(urls.length, 24)
+  assert.equal(new Set(urls).size, 24)
   assert.ok(urls.every(url => url.startsWith(origin + '/') && !/pratinjau|rd-erp/.test(url)))
   const robots = await page.request.get(base + '/robots.txt')
   assert.equal(robots.status(), 200)
@@ -85,14 +85,15 @@ try {
 
   // Verify metadata changes during client-side navigation without a full reload.
   await page.goto(base)
-  await page.locator('.site-header a[href="/projects"]').click()
+  await page.locator('.site-header a[href="/projects"]').filter({ visible: true }).first().click()
   await page.waitForURL(base + '/projects')
   await page.waitForFunction(expected => document.querySelector('link[rel="canonical"]')?.href === expected, origin + '/projects')
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), origin + '/projects')
+  const firstProject = await page.locator('.project-card-link').first().getAttribute('href')
   await page.locator('.project-card-link').first().click()
-  await page.waitForURL(base + '/projects/warungku')
-  await page.waitForFunction(expected => document.querySelector('meta[property="og:url"]')?.content === expected, origin + '/projects/warungku')
-  assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), origin + '/projects/warungku')
+  await page.waitForURL(base + firstProject)
+  await page.waitForFunction(expected => document.querySelector('meta[property="og:url"]')?.content === expected, origin + firstProject)
+  assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), origin + firstProject)
   assert.equal(await page.locator('script[type="application/ld+json"]').count(), 1)
 
   if (process.env.PREVIEW_URL) {
@@ -102,6 +103,6 @@ try {
     assert.match(await response.text(), /name="robots" content="noindex, nofollow"/)
     assert.match(await (await page.request.get(preview + '/robots.txt')).text(), /Disallow: \//)
   }
-  await writeFile('docs/qa/seo-results.json', JSON.stringify({ origin, results, sitemap: '22 unique canonical URLs', errors: '404 and noindex', preview: process.env.PREVIEW_URL ? 'noindex header, meta and robots PASS' : 'not checked', clientNavigation: 'PASS', ogAssets: [...imagePaths] }, null, 2))
-  console.log('PASS: 22 SSR canonical/meta/schema checks, sitemap, robots, OG images, 404 noindex, client navigation and preview settings')
+  await writeFile('docs/qa/seo-results.json', JSON.stringify({ origin, results, sitemap: `${urls.length} unique canonical URLs`, errors: '404 and noindex', preview: process.env.PREVIEW_URL ? 'noindex header, meta and robots PASS' : 'not checked', clientNavigation: 'PASS', ogAssets: [...imagePaths] }, null, 2))
+  console.log(`PASS: ${results.length} SSR canonical/meta/schema checks, sitemap, robots, OG images, 404 noindex and client navigation; preview ${process.env.PREVIEW_URL ? 'PASS' : 'not checked'}`)
 } finally { await browser.close() }

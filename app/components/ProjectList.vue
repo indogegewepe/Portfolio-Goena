@@ -18,18 +18,15 @@ const instanceId = useId()
         :aria-labelledby="`${instanceId}-${project.slug}-title`"
         :aria-describedby="`${instanceId}-${project.slug}-summary`"
       >
-        <div class="project-card-media">
-            <div v-if="project.image" class="project-card-front">
-              <img :src="project.image.src" :alt="project.image.alt" width="1000" height="700" loading="lazy">
-            </div>
-            <div class="project-card-info">
-              <p :id="`${instanceId}-${project.slug}-summary`" class="project-card-summary">{{ publishedText(project.summary) }}</p>
-              <span class="project-card-action">Baca detail proyek</span>
-            </div>
+        <div v-if="project.image" class="project-card-media">
+          <img :src="project.image.src" :alt="project.image.alt" width="1000" height="700" loading="lazy">
+          <span class="project-open" aria-hidden="true"><Icon name="lucide:arrow-up-right" class="link-icon" /></span>
         </div>
         <div class="project-card-caption">
           <p class="project-card-attribution">{{ project.attribution || 'Proyek' }}</p>
           <component :is="headingLevel" :id="`${instanceId}-${project.slug}-title`">{{ project.title }}</component>
+          <p :id="`${instanceId}-${project.slug}-summary`" class="project-card-summary">{{ publishedText(project.summary) }}</p>
+          <span class="project-card-action">Baca detail proyek <Icon name="lucide:arrow-up-right" class="link-icon" aria-hidden="true" /></span>
         </div>
       </NuxtLink>
     </article>

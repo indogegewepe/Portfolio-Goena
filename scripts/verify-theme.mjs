@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 
 const { chromium } = await import(pathToFileURL(process.env.PLAYWRIGHT_CORE_PATH).href)
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE_PATH })
 const base = process.env.SITE_URL || 'http://127.0.0.1:3000'
 const results = []
 try {

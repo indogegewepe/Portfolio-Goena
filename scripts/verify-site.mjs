@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 const browserModule = process.env.PLAYWRIGHT_CORE_PATH
 if (!browserModule) throw new Error('Set PLAYWRIGHT_CORE_PATH to an installed playwright-core/index.mjs')
 const { chromium } = await import(pathToFileURL(browserModule).href)
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE_PATH })
 const base = process.env.SITE_URL || 'http://127.0.0.1:3000'
 const paths = ['/', '/projects', '/blog', '/about', '/contact']
 const report = { pages: [], links: [], checks: [], consoleErrors: [] }
