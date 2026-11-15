@@ -15,3 +15,11 @@ Situs profil untuk calon klien, mitra, talenta, dan pembaca. Bahasa editorial ya
 - Sudut 2–3 px membedakan kontrol dari bidang editorial yang siku. Tidak ada glassmorphism, gradien, efek cahaya, ikon dekoratif, atau gambar stok.
 
 Palet, wordmark, dan tipografi masih merupakan usulan desain yang perlu konfirmasi Goena Labs sebelum publikasi.
+
+## Home: katalog jasa teknologi (16 November 2026)
+
+- Arah tetap ENERGY 2 / RHYTHM 3 / MOTION 1. Hero memakai ilustrasi yang sudah ada, judul dengan penekanan terakota, dan ajakan menuju katalog agar pengunjung dapat langsung memilih kebutuhan.
+- Urutan Home: hero, katalog jasa, pilihan proyek, pengantar studio, blog, kontak. Katalog didahulukan sesuai fokus layanan; proyek menjadi bukti karya setelah pilihan jasa.
+- Katalog memakai bidang warna surface dan tiga kelompok daftar: Laptop & PC, Website & AI, Aplikasi & software. Garis memisahkan jasa agar sepuluh pilihan mudah dipindai tanpa sepuluh kartu yang bersaing. Di bawah 761 px kelompok menjadi satu kolom.
+- Setiap baris jasa merupakan tautan WhatsApp ke nomor kontak bersama, dengan nama jasa di dalam draf pesan. Panah menandai perpindahan ke tujuan eksternal; penjelasan katalog menyebut WhatsApp, dan nama aksesibel menyebut tab baru. Draf dapat dilengkapi pengguna sebelum dikirim.
+- Style Home dibatasi melalui scoped CSS agar tidak mengubah halaman lain. Palet dan tipografi bersama tetap dipakai pada kedua tema; tidak ada aset atau ikon baru.

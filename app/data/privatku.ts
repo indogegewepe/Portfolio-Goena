@@ -5,6 +5,7 @@ export const privatKu: ProjectContent = {
   title: 'PrivatKu',
   summary: 'Aplikasi pengelolaan les privat yang menghubungkan data siswa, guru, program, jadwal, kehadiran, pembayaran, dan laporan keuangan.',
   role: '',
+  attribution: 'Produk Goena Labs',
 
   image: {
     src: '/projects/PrivatKu.png',
