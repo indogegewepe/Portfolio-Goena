@@ -5,7 +5,7 @@ import { siteUrl, xmlEscape } from '../../shared/utils/siteSeo'
 export default defineEventHandler((event) => {
   const config = useRuntimeConfig(event)
   const paths = [
-    '/', '/projects', '/blog', '/about', '/contact',
+    '/', '/projects', '/blog', '/about', '/contact', '/privacy-policy', '/terms-of-service',
     ...projects.filter(project => publishedText(project.title)).map(project => `/projects/${project.slug}`),
     ...articles.filter(article => publishedText(article.title)).map(article => `/blog/${article.slug}`)
   ]
