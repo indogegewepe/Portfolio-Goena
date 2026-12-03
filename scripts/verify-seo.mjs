@@ -13,7 +13,7 @@ try {
   assert.equal(sitemapResponse.status(), 200)
   assert.match(sitemapResponse.headers()['content-type'], /application\/xml/)
   const xml = await sitemapResponse.text()
-  const urls = await page.evaluate(xml => {
+  const urls = await page.evaluate((xml) => {
     const doc = new DOMParser().parseFromString(xml, 'application/xml')
     if (doc.querySelector('parsererror')) throw new Error('Invalid sitemap XML')
     return [...doc.querySelectorAll('loc')].map(el => el.textContent)
@@ -33,7 +33,7 @@ try {
     const response = await page.request.get(base + path + '?utm_source=seo-check')
     assert.equal(response.status(), 200)
     const html = await response.text()
-    const meta = await page.evaluate(html => {
+    const meta = await page.evaluate((html) => {
       const doc = new DOMParser().parseFromString(html, 'text/html')
       const get = name => doc.querySelector(`meta[property="${name}"],meta[name="${name}"]`)?.content
       return {

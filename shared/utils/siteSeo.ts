@@ -10,7 +10,7 @@ export function isSiteIndexable(value: unknown) {
 }
 
 export function xmlEscape(value: string) {
-  return value.replace(/[<>&"']/g, char => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[char]!)
+  return value.replace(/[<>&"']/g, char => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', '\'': '&apos;' })[char]!)
 }
 
 export function jsonLd(value: unknown) {

@@ -6,7 +6,10 @@ usePageSeo('Kebijakan Privasi', description)
 </script>
 
 <template>
-  <LegalPage title="Kebijakan Privasi" :description="description">
+  <LegalPage
+    title="Kebijakan Privasi"
+    :description="description"
+  >
     <section>
       <h2>1. Tentang kebijakan ini</h2>
       <p>Kebijakan ini berlaku untuk situs Goena Labs di goenalabs.bagasuwaidha.my.id. Goena Labs adalah brand yang merancang dan mengembangkan website serta aplikasi untuk bisnis, UMKM, dan organisasi. Pertanyaan mengenai pengelolaan data pada situs ini dapat dikirim ke <a :href="`mailto:${contact.email}`">{{ contact.email }}</a>.</p>

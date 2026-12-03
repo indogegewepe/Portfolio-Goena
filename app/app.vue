@@ -2,10 +2,11 @@
 import { company, contact } from '~/data/site'
 import { siteUrl, jsonLd } from '#shared/utils/siteSeo'
 import { publishedText } from '~/utils/publishedContent'
+
 const config = useRuntimeConfig()
 const { theme } = useSiteTheme()
 useHead({
-  htmlAttrs: { lang: 'id', 'data-theme': theme },
+  htmlAttrs: { 'lang': 'id', 'data-theme': theme },
   meta: [{ name: 'theme-color', content: computed(() => theme.value === 'dark' ? '#1f2421' : '#f6f4ef') }],
   link: [
     { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
@@ -22,21 +23,22 @@ useHead(() => ({
     '@graph': [
       {
         '@type': 'Organization', '@id': `${siteUrl(config.public.siteUrl)}#organization`,
-        name: 'Goena Labs', url: siteUrl(config.public.siteUrl),
-        description: publishedText(company.description), email: contact.email, telephone: contact.phone,
-        image: siteUrl(config.public.siteUrl, '/og/goena-labs.jpg'),
-        logo: siteUrl(config.public.siteUrl, '/android-chrome-512x512.png'),
-        sameAs: [`https://www.threads.com/${contact.social.thread}`, `https://www.instagram.com/${contact.social.instagram.replace(/^@/, '')}/`]
+        'name': 'Goena Labs', 'url': siteUrl(config.public.siteUrl),
+        'description': publishedText(company.description), 'email': contact.email, 'telephone': contact.phone,
+        'image': siteUrl(config.public.siteUrl, '/og/goena-labs.jpg'),
+        'logo': siteUrl(config.public.siteUrl, '/android-chrome-512x512.png'),
+        'sameAs': [`https://www.threads.com/${contact.social.thread}`, `https://www.instagram.com/${contact.social.instagram.replace(/^@/, '')}/`]
       },
       {
         '@type': 'WebSite', '@id': `${siteUrl(config.public.siteUrl)}#website`,
-        name: 'Goena Labs', url: siteUrl(config.public.siteUrl), inLanguage: 'id-ID',
-        publisher: { '@id': `${siteUrl(config.public.siteUrl)}#organization` }
+        'name': 'Goena Labs', 'url': siteUrl(config.public.siteUrl), 'inLanguage': 'id-ID',
+        'publisher': { '@id': `${siteUrl(config.public.siteUrl)}#organization` }
       }
     ]
   }) }]
 }))
 </script>
+
 <template>
   <NuxtRouteAnnouncer />
   <NuxtLoadingIndicator color="#a34128" />

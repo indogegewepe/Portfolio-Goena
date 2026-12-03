@@ -19,7 +19,7 @@ try {
     page.on('pageerror', error => errors.push(error.message))
     await page.addInitScript(() => {
       window.motionEvents = []
-      for (const type of ['animationstart', 'transitionrun']) document.addEventListener(type, event => {
+      for (const type of ['animationstart', 'transitionrun']) document.addEventListener(type, (event) => {
         window.motionEvents.push({ type, name: event.animationName, property: event.propertyName, classes: String(event.target.className), duration: getComputedStyle(event.target).animationDuration })
       }, true)
     })

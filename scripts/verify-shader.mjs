@@ -60,7 +60,7 @@ try {
       await page.setViewportSize({ width, height })
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
       await page.waitForSelector('[data-shader-state="running"]')
-      assert.equal(await page.locator('.shader-pause').evaluate(el => {
+      assert.equal(await page.locator('.shader-pause').evaluate((el) => {
         const box = el.getBoundingClientRect()
         const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
         return el === hit || el.contains(hit)

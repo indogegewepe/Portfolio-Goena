@@ -6,7 +6,10 @@ usePageSeo('Syarat & Ketentuan', description)
 </script>
 
 <template>
-  <LegalPage title="Syarat &amp; Ketentuan" :description="description">
+  <LegalPage
+    title="Syarat &amp; Ketentuan"
+    :description="description"
+  >
     <section>
       <h2>1. Ruang lingkup</h2>
       <p>Ketentuan ini mengatur penggunaan situs Goena Labs di goenalabs.bagasuwaidha.my.id, yang memuat profil, katalog jasa, proyek, dan artikel. Dengan menggunakan situs ini, Anda setuju untuk mematuhi ketentuan penggunaan yang dijelaskan di halaman ini.</p>

@@ -1,8 +1,24 @@
 import { DEFAULT_SITE_URL } from './shared/utils/siteSeo'
+
 const vercelEnvironment = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.VERCEL_ENV
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/icon'],
+  devtools: { enabled: false },
+  app: {
+    head: { viewport: 'width=device-width, initial-scale=1' },
+    pageTransition: { name: 'page', mode: 'out-in' }
+  },
+  css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      siteUrl: DEFAULT_SITE_URL,
+      siteIndexable: !vercelEnvironment || vercelEnvironment === 'production'
+    }
+  },
+  compatibilityDate: '2026-06-30',
+  typescript: { strict: true },
+  eslint: { config: { stylistic: { commaDangle: 'never', braceStyle: '1tbs' } } },
   icon: {
     mode: 'svg',
     provider: 'none',
@@ -20,20 +36,5 @@ export default defineNuxtConfig({
         'simple-icons:instagram'
       ]
     }
-  },
-  devtools: { enabled: false },
-  css: ['~/assets/css/main.css'],
-  compatibilityDate: '2026-06-30',
-  app: {
-    head: { viewport: 'width=device-width, initial-scale=1' },
-    pageTransition: { name: 'page', mode: 'out-in' }
-  },
-  typescript: { strict: true },
-  runtimeConfig: {
-    public: {
-      siteUrl: DEFAULT_SITE_URL,
-      siteIndexable: !vercelEnvironment || vercelEnvironment === 'production'
-    }
-  },
-  eslint: { config: { stylistic: { commaDangle: 'never', braceStyle: '1tbs' } } }
+  }
 })

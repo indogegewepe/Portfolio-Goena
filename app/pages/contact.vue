@@ -14,12 +14,19 @@ const channels = [
 <template>
   <div class="container contact-page">
     <section class="contact-intro">
-      <p class="section-label">Hubungi Kami</p>
+      <p class="section-label">
+        Hubungi Kami
+      </p>
       <h1>Mari mulai<br>percakapan.</h1>
       <p>Punya rencana proyek, pertanyaan, atau ajakan kerja sama? Hubungi Goena Labs melalui pilihan di bawah ini.</p>
-      <p class="muted">Ceritakan kebutuhan Anda melalui email, WhatsApp, atau media sosial.</p>
+      <p class="muted">
+        Ceritakan kebutuhan Anda melalui email, WhatsApp, atau media sosial.
+      </p>
     </section>
-    <section class="contact-channels" aria-label="Pilihan kontak Goena Labs">
+    <section
+      class="contact-channels"
+      aria-label="Pilihan kontak Goena Labs"
+    >
       <a
         v-for="channel in channels"
         :key="channel.name"
@@ -29,9 +36,17 @@ const channels = [
         :rel="channel.external ? 'noopener noreferrer' : undefined"
         :aria-label="`${channel.name}: ${channel.value}. ${channel.action}${channel.external ? ' (tab baru)' : ''}`"
       >
-        <span class="contact-channel-name"><Icon :name="channel.icon" class="link-icon" aria-hidden="true" />{{ channel.name }}</span>
+        <span class="contact-channel-name"><Icon
+          :name="channel.icon"
+          class="link-icon"
+          aria-hidden="true"
+        />{{ channel.name }}</span>
         <span class="contact-channel-value">{{ channel.value }}</span>
-        <span class="contact-channel-action">{{ channel.action }}<Icon :name="channel.external ? 'lucide:arrow-up-right' : 'lucide:arrow-right'" class="link-icon" aria-hidden="true" /></span>
+        <span class="contact-channel-action">{{ channel.action }}<Icon
+          :name="channel.external ? 'lucide:arrow-up-right' : 'lucide:arrow-right'"
+          class="link-icon"
+          aria-hidden="true"
+        /></span>
       </a>
     </section>
   </div>

@@ -4,14 +4,28 @@ defineProps<{ title: string, description: string }>()
 
 <template>
   <article class="container detail-page legal-page">
-    <NuxtLink to="/" class="text-link"><Icon name="lucide:arrow-left" class="link-icon" aria-hidden="true" /> Kembali ke Home</NuxtLink>
+    <NuxtLink
+      to="/"
+      class="text-link"
+    ><Icon
+      name="lucide:arrow-left"
+      class="link-icon"
+      aria-hidden="true"
+    /> Kembali ke Home</NuxtLink>
     <header class="detail-heading">
       <h1>{{ title }}</h1>
       <p>{{ description }}</p>
-      <p class="legal-updated">Terakhir diperbarui: <time datetime="2026-11-16">16 November 2026</time></p>
+      <p class="legal-updated">
+        Terakhir diperbarui: <time datetime="2026-11-16">16 November 2026</time>
+      </p>
     </header>
-    <div class="reading-body"><slot /></div>
-    <nav class="legal-links" aria-label="Dokumen dan kontak">
+    <div class="reading-body">
+      <slot />
+    </div>
+    <nav
+      class="legal-links"
+      aria-label="Dokumen dan kontak"
+    >
       <NuxtLink to="/privacy-policy">Kebijakan Privasi</NuxtLink>
       <NuxtLink to="/terms-of-service">Syarat &amp; Ketentuan</NuxtLink>
       <NuxtLink to="/contact">Hubungi Kami</NuxtLink>

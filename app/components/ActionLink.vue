@@ -3,8 +3,17 @@ withDefaults(defineProps<{ to: string, label: string, secondary?: boolean }>(), 
 </script>
 
 <template>
-  <NuxtLink :to="to" :class="['button action-link', { 'action-link-secondary': secondary }]">
+  <NuxtLink
+    :to="to"
+    :class="['button action-link', { 'action-link-secondary': secondary }]"
+  >
     <span class="action-label"><span>{{ label }}</span><span aria-hidden="true">{{ label }}</span></span>
-    <span class="action-arrow" aria-hidden="true"><Icon name="lucide:arrow-right" class="link-icon" /></span>
+    <span
+      class="action-arrow"
+      aria-hidden="true"
+    ><Icon
+      name="lucide:arrow-right"
+      class="link-icon"
+    /></span>
   </NuxtLink>
 </template>
