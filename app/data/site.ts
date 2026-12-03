@@ -1,6 +1,7 @@
 import { portfolioProjects } from "./portfolio-projects";
 import { jelajahNusantara } from './jelajah-nusantara'
 import { privatKu } from './privatku'
+import { foodPeople } from './food-people'
 
 export const navigation = [
   { label: "Home", to: "/" },
@@ -65,6 +66,7 @@ export interface ArticleContent {
   sections: { title: string; body: string }[];
 }
 export const projects: ProjectContent[] = [
+  foodPeople,
   privatKu,
   {
     slug: "warungku",

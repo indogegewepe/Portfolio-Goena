@@ -20,7 +20,7 @@ try {
         for (const path of ['/', '/projects']) {
           await page.goto(base + path)
           const cards = page.locator('.project-card')
-          assert.equal(await cards.count(), path === '/' ? 3 : 17)
+          assert.equal(await cards.count(), path === '/' ? 3 : 18)
           assert.equal(await cards.locator('a[href="/projects/rd-erp"]').count(), 0)
           assert.equal(await page.locator('.project-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), width >= 1100 ? 3 : width >= 700 ? 2 : 1)
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
