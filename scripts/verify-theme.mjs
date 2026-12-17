@@ -35,7 +35,7 @@ try {
     }
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(base + '/contact')
-    assert.equal(await page.locator('.contact-channel').count(), 4)
+    assert.equal(await page.locator('.contact-channel').count(), 7)
     assert.equal(await page.locator('form').count(), 0)
     await page.screenshot({ path: `docs/qa/contact-${theme}.png`, fullPage: true })
     await page.setViewportSize({ width: 1440, height: 1000 })

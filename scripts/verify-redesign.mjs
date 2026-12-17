@@ -119,7 +119,7 @@ try {
   }
   await page.goto(base + '/contact')
   assert.equal(await page.locator('form').count(), 0)
-  assert.deepEqual(await page.locator('.contact-channel').evaluateAll(els => els.map(el => el.getAttribute('href'))), ['mailto:bagasuwaidha007@gmail.com', 'https://wa.me/6289616992877', 'https://www.threads.com/@goenalabs', 'https://www.instagram.com/goenalab/'])
+  assert.deepEqual(await page.locator('.contact-channel').evaluateAll(els => els.map(el => el.getAttribute('href'))), ['mailto:bagasuwaidha007@gmail.com', 'https://wa.me/6289616992877', 'https://www.threads.com/@goenalabs', 'https://www.instagram.com/goenalab', 'https://web.facebook.com/goenalabs', 'https://youtube.com/@goenalabs', 'https://www.tiktok.com/@goenalabs'])
   assert.equal((await page.goto(base + '/projects/tidak-ada')).status(), 404)
   await page.getByRole('button', { name: 'Kembali ke Home' }).click()
   await page.waitForURL(base + '/')

@@ -27,7 +27,7 @@ useHead(() => ({
         'description': publishedText(company.description), 'email': contact.email, 'telephone': contact.phone,
         'image': siteUrl(config.public.siteUrl, '/og/goena-labs.jpg'),
         'logo': siteUrl(config.public.siteUrl, '/android-chrome-512x512.png'),
-        'sameAs': [`https://www.threads.com/${contact.social.thread}`, `https://www.instagram.com/${contact.social.instagram.replace(/^@/, '')}/`]
+        'sameAs': contact.social.map(profile => profile.href)
       },
       {
         '@type': 'WebSite', '@id': `${siteUrl(config.public.siteUrl)}#website`,

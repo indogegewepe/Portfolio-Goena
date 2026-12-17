@@ -199,8 +199,11 @@ export const contact = {
   email: 'bagasuwaidha007@gmail.com',
   phone: '+62 896-1699-2877',
   address: null,
-  social: {
-    thread: '@goenalabs',
-    instagram: '@goenalab'
-  }
+  social: [
+    { name: 'Threads', icon: 'simple-icons:threads', value: '@goenalabs', href: 'https://www.threads.com/@goenalabs' },
+    { name: 'Instagram', icon: 'simple-icons:instagram', value: '@goenalab', href: 'https://www.instagram.com/goenalab' },
+    { name: 'Facebook', icon: 'simple-icons:facebook', value: '@goenalabs', href: 'https://web.facebook.com/goenalabs' },
+    { name: 'YouTube', icon: 'simple-icons:youtube', value: '@goenalabs', href: 'https://youtube.com/@goenalabs' },
+    { name: 'TikTok', icon: 'simple-icons:tiktok', value: '@goenalabs', href: 'https://www.tiktok.com/@goenalabs' }
+  ]
 }

@@ -86,10 +86,10 @@ try {
 
   await page.goto(base + '/contact')
   assert.equal(await page.locator('form').count(), 0)
-  const expectedContacts = ['mailto:bagasuwaidha007@gmail.com', 'https://wa.me/6289616992877', 'https://www.threads.com/@goenalabs', 'https://www.instagram.com/goenalab/']
+  const expectedContacts = ['mailto:bagasuwaidha007@gmail.com', 'https://wa.me/6289616992877', 'https://www.threads.com/@goenalabs', 'https://www.instagram.com/goenalab', 'https://web.facebook.com/goenalabs', 'https://youtube.com/@goenalabs', 'https://www.tiktok.com/@goenalabs']
   assert.deepEqual(await page.locator('.contact-channel').evaluateAll(items => items.map(item => item.getAttribute('href'))), expectedContacts)
   assert.equal(await page.getByText('Pratinjau formulir', { exact: true }).count(), 0)
-  report.checks.push('Four direct contact links match supplied email, WhatsApp, Threads and Instagram; no demo form')
+  report.checks.push('Seven links match email, WhatsApp and social profiles; no demo form')
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.equal(await page.locator('.button').first().evaluate(el => getComputedStyle(el).transitionDuration), '0s')

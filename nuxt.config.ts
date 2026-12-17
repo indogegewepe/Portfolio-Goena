@@ -33,7 +33,10 @@ export default defineNuxtConfig({
         'lucide:mail',
         'simple-icons:whatsapp',
         'simple-icons:threads',
-        'simple-icons:instagram'
+        'simple-icons:instagram',
+        'simple-icons:facebook',
+        'simple-icons:youtube',
+        'simple-icons:tiktok'
       ]
     }
   }
