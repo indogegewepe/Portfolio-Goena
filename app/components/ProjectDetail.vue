@@ -7,6 +7,9 @@ const sections = computed(() => props.project.sections
   .filter(section => publishedSections([section]).length || section.items?.length || section.steps?.length)
   .map(section => ({ ...section, title: publishedText(section.title), body: publishedText(section.body) })))
 const role = computed(() => publishedText(props.project.role))
+
+const project = props.project
+usePageSeo(project.title, project.summary, { image: project.image })
 </script>
 
 <template>
