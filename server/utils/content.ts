@@ -1,7 +1,7 @@
 import type { H3Event } from 'h3'
 import { articles, projects } from '../../app/data/site'
 import { serviceGroups } from '../../app/data/services'
-import { firestoreClient, mediaType } from '../lib/cloud'
+import { ContentConfigError, firestoreClient, mediaType } from '../lib/cloud'
 
 type Group = typeof serviceGroups[number]
 type Kind = 'projects' | 'articles' | 'services'
@@ -22,7 +22,7 @@ async function entries<T extends typeof articles[number] | typeof projects[numbe
     const { title, summary, sections, image, id: slug } = doc
     const src = image?.src
     if (!title || !Array.isArray(sections) || (image && (!src?.startsWith('/media/' + kind + '/' + slug + '/') || !mediaType(src.slice(7))))) {
-      throw new Error('Invalid public content')
+      throw new ContentConfigError('Invalid published title, sections or media path')
     }
     const details = kind === 'articles'
       ? ['author', 'date', 'category']
@@ -35,13 +35,20 @@ async function entries<T extends typeof articles[number] | typeof projects[numbe
 function cached<T>(kind: Kind, maxAge: number, local: T[], query: () => Promise<T[]>) {
   const read = defineCachedFunction(query, { name: 'published-' + kind, maxAge, swr: false })
   return async () => {
-    const source = useRuntimeConfig().contentSource
+    const config = useRuntimeConfig()
+    const source = config.contentSource.trim()
     if (source === 'local') return local
     try {
-      if (source !== 'firestore') throw new Error('Unknown content source')
+      if (source !== 'firestore') throw new ContentConfigError('Invalid NUXT_CONTENT_SOURCE')
       return await read()
     } catch (error) {
-      console.error('Cannot load ' + kind, error instanceof Error ? error.name : 'Error')
+      const code = error instanceof Error && 'code' in error ? error.code : undefined
+      console.error('Cannot load ' + kind, {
+        branch: process.env.VERCEL_GIT_COMMIT_REF,
+        mode: ['key', 'vercel', 'adc'].find(mode => mode === config.firebase.authMode.trim()),
+        reason: error instanceof ContentConfigError ? error.message : error instanceof Error ? error.name : 'Error',
+        code: typeof code === 'number' || (typeof code === 'string' && /^[A-Z_0-9]{1,48}$/.test(code)) ? code : undefined
+      })
       throw createError({ statusCode: 503, statusMessage: 'Content temporarily unavailable' })
     }
   }

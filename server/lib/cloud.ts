@@ -3,6 +3,13 @@ import { S3Client } from '@aws-sdk/client-s3'
 import { GoogleAuth, IdentityPoolClient } from 'google-auth-library'
 import { getVercelOidcToken } from '@vercel/oidc'
 
+// Only static, non-sensitive messages from this class may appear in server logs.
+export class ContentConfigError extends Error {}
+
+function cleanValue(value = '') {
+  return value.trim().replace(/^(['"])([\s\S]*)\1$/, '$2').trim()
+}
+
 export function firestoreClient({ projectId, clientEmail, privateKey, authMode = 'key', audience }: {
   projectId: string
   clientEmail: string
@@ -10,16 +17,23 @@ export function firestoreClient({ projectId, clientEmail, privateKey, authMode =
   authMode?: string
   audience?: string
 }) {
+  projectId = cleanValue(projectId)
+  authMode = cleanValue(authMode)
+  clientEmail = cleanValue(clientEmail)
+  audience = cleanValue(audience)
+  privateKey = cleanValue(privateKey)
   if (process.env.FIRESTORE_EMULATOR_HOST) {
-    if (!projectId.startsWith('demo-')) throw new Error('Use a demo project with the emulator')
+    if (!projectId.startsWith('demo-')) throw new ContentConfigError('Unexpected FIRESTORE_EMULATOR_HOST')
     return new Firestore({ projectId })
   }
-  if (!projectId || projectId.startsWith('demo-')) throw new Error('Missing Firebase project')
+  if (!projectId || projectId.startsWith('demo-')) throw new ContentConfigError('Missing or invalid NUXT_FIREBASE_PROJECT_ID')
   if (authMode === 'adc') return new Firestore({ projectId, preferRest: true })
+  if (!clientEmail) throw new ContentConfigError('Missing Firebase client email')
   if (authMode === 'vercel') {
-    if (!audience || !/^\/\/iam\.googleapis\.com\/projects\/\d+\/locations\/global\/workloadIdentityPools\/[\w-]+\/providers\/[\w-]+$/.test(audience)
-      || !/^[\w-]+@[\w-]+\.iam\.gserviceaccount\.com$/.test(clientEmail) || privateKey) {
-      throw new Error('Check WIF audience, account and remove private key')
+    if (privateKey) throw new ContentConfigError('Remove NUXT_FIREBASE_PRIVATE_KEY for Vercel OIDC')
+    if (!/^[\w-]+@[\w-]+\.iam\.gserviceaccount\.com$/.test(clientEmail)) throw new ContentConfigError('Invalid NUXT_FIREBASE_CLIENT_EMAIL')
+    if (!/^\/\/iam\.googleapis\.com\/projects\/\d+\/locations\/global\/workloadIdentityPools\/[\w-]+\/providers\/[\w-]+$/.test(audience)) {
+      throw new ContentConfigError('Missing or invalid NUXT_FIREBASE_AUDIENCE')
     }
     const authClient = new IdentityPoolClient({
       audience,
@@ -31,7 +45,8 @@ export function firestoreClient({ projectId, clientEmail, privateKey, authMode =
     })
     return new Firestore({ projectId, preferRest: true, auth: new GoogleAuth({ projectId, authClient }) })
   }
-  if (authMode !== 'key' || !clientEmail || !privateKey) throw new Error('Missing Firebase configuration')
+  if (authMode !== 'key') throw new ContentConfigError('Unsupported Firebase auth mode')
+  if (!privateKey) throw new ContentConfigError('Missing Firebase private key in key mode')
   return new Firestore({
     projectId,
     credentials: { client_email: clientEmail, private_key: privateKey.replace(/\\n/g, '\n') },
