@@ -4,6 +4,10 @@ const vercelEnvironment = (globalThis as { process?: { env: Record<string, strin
 
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/icon'],
+  // Let Node resolve the package in dev. Nitro emits raw Windows paths for its CJS imports.
+  $development: {
+    nitro: { rollupConfig: { external: ['@vercel/oidc'] } }
+  },
   devtools: { enabled: false },
   app: {
     head: { viewport: 'width=device-width, initial-scale=1' },
@@ -11,6 +15,9 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
+    contentSource: 'local',
+    firebase: { projectId: '', clientEmail: '', privateKey: '', authMode: 'key', audience: '' },
+    r2: { accountId: '', accessKeyId: '', secretAccessKey: '', bucketName: 'goena-labs' },
     public: {
       siteUrl: DEFAULT_SITE_URL,
       siteIndexable: !vercelEnvironment || vercelEnvironment === 'production'
