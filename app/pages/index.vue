@@ -1,7 +1,12 @@
 <script setup lang="ts">
-import { company, projects, articles, contact } from '~/data/site'
-import { serviceGroups, serviceWhatsAppUrl } from '~/data/services'
+import { company, contact } from '~/data/site'
+import { serviceWhatsAppUrl } from '~/data/services'
 import { publishedText } from '~/utils/publishedContent'
+
+const { data: serviceGroups, status: servicesStatus, refresh: servicesRefresh } = await useLazyFetch('/api/services', { default: () => [] })
+const { data: projects, status: projectsStatus, refresh: projectsRefresh } = await useLazyFetch('/api/projects', { default: () => [] })
+const { data: articles, status: articlesStatus, refresh: articlesRefresh } = await useLazyFetch('/api/articles', { default: () => [] })
+useContentStatus(servicesStatus, projectsStatus, articlesStatus)
 
 usePageSeo('Jasa Teknologi, Website & Aplikasi', 'Jasa teknologi Goena Labs: troubleshooting laptop/PC, instalasi sistem, pembuatan dan perawatan website, integrasi AI, serta aplikasi custom. Konsultasikan kebutuhan melalui WhatsApp.')
 </script>
@@ -63,37 +68,49 @@ usePageSeo('Jasa Teknologi, Website & Aplikasi', 'Jasa teknologi Goena Labs: tro
           </div>
           <p>Pilih layanan untuk konsultasi via WhatsApp. Draf pesan akan terisi sesuai jasa yang Anda pilih dan bisa dilengkapi sebelum dikirim.</p>
         </div>
-        <div class="service-groups">
-          <section
-            v-for="group in serviceGroups"
-            :key="group.id"
-            class="service-group"
-            :aria-labelledby="`service-${group.id}`"
+        <ContentState
+          kind="services"
+          :status="servicesStatus"
+          @retry="servicesRefresh()"
+        >
+          <p v-if="!serviceGroups.length">
+            Belum ada layanan yang tersedia.
+          </p>
+          <div
+            v-else
+            class="service-groups"
           >
-            <div class="service-group-heading">
-              <h3 :id="`service-${group.id}`">
-                {{ group.title }}
-              </h3><p>{{ group.description }}</p>
-            </div>
-            <ul class="service-list">
-              <li
-                v-for="service in group.items"
-                :key="service"
-              >
-                <a
-                  :href="serviceWhatsAppUrl(contact.phone, service)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  :aria-label="`${service}. Konsultasikan via WhatsApp (tab baru)`"
-                ><span>{{ service }}</span><Icon
-                  name="lucide:arrow-up-right"
-                  class="link-icon"
-                  aria-hidden="true"
-                /></a>
-              </li>
-            </ul>
-          </section>
-        </div>
+            <section
+              v-for="group in serviceGroups"
+              :key="group.id"
+              class="service-group"
+              :aria-labelledby="`service-${group.id}`"
+            >
+              <div class="service-group-heading">
+                <h3 :id="`service-${group.id}`">
+                  {{ group.title }}
+                </h3><p>{{ group.description }}</p>
+              </div>
+              <ul class="service-list">
+                <li
+                  v-for="service in group.items"
+                  :key="service"
+                >
+                  <a
+                    :href="serviceWhatsAppUrl(contact.phone, service)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    :aria-label="`${service}. Konsultasikan via WhatsApp (tab baru)`"
+                  ><span>{{ service }}</span><Icon
+                    name="lucide:arrow-up-right"
+                    class="link-icon"
+                    aria-hidden="true"
+                  /></a>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </ContentState>
         <p class="catalogue-note">
           <Icon
             name="simple-icons:whatsapp"
@@ -124,17 +141,23 @@ usePageSeo('Jasa Teknologi, Website & Aplikasi', 'Jasa teknologi Goena Labs: tro
           aria-hidden="true"
         /></NuxtLink>
       </div>
-      <ProjectList
-        v-if="projects.length"
-        :items="projects.slice(0, 3)"
-        heading-level="h3"
-      />
-      <p
-        v-else
-        class="muted"
+      <ContentState
+        kind="projects"
+        :status="projectsStatus"
+        @retry="projectsRefresh()"
       >
-        Proyek akan ditampilkan di sini.
-      </p>
+        <ProjectList
+          v-if="projects.length"
+          :items="projects.slice(0, 3)"
+          heading-level="h3"
+        />
+        <p
+          v-else
+          class="muted"
+        >
+          Proyek akan ditampilkan di sini.
+        </p>
+      </ContentState>
     </section>
 
     <section
@@ -198,17 +221,23 @@ usePageSeo('Jasa Teknologi, Website & Aplikasi', 'Jasa teknologi Goena Labs: tro
           aria-hidden="true"
         /></NuxtLink>
       </div>
-      <ArticleList
-        v-if="articles.length"
-        :items="articles.slice(0, 3)"
-        heading-level="h3"
-      />
-      <div
-        v-else
-        class="large-empty"
+      <ContentState
+        kind="articles"
+        :status="articlesStatus"
+        @retry="articlesRefresh()"
       >
-        <h3>Belum ada artikel yang dipublikasikan.</h3><p>Artikel Goena Labs akan hadir di ruang ini.</p>
-      </div>
+        <ArticleList
+          v-if="articles.length"
+          :items="articles.slice(0, 3)"
+          heading-level="h3"
+        />
+        <div
+          v-else
+          class="large-empty"
+        >
+          <h3>Belum ada artikel yang dipublikasikan.</h3><p>Artikel Goena Labs akan hadir di ruang ini.</p>
+        </div>
+      </ContentState>
     </section>
     <ContactCta />
   </div>

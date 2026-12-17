@@ -1,12 +1,25 @@
 <script setup lang="ts">
-import { projects } from '~/data/site'
-
+definePageMeta({ key: route => route.path })
 const route = useRoute()
-const project = projects.find(item => item.slug === route.params.slug)
-if (!project) throw createError({ statusCode: 404, statusMessage: 'Proyek tidak ditemukan' })
-usePageSeo(project.title, project.summary, { image: project.image })
+const { data: project, status, error, refresh } = await useLazyFetch(`/api/projects/${encodeURIComponent(String(route.params.slug))}`)
+watch(error, (failure) => {
+  if (failure?.statusCode === 404) showError({ statusCode: 404, statusMessage: 'Proyek tidak ditemukan' })
+}, { immediate: true })
+useContentStatus(status)
 </script>
 
 <template>
-  <div><ProjectDetail :project="project" /><ContactCta /></div>
+  <div :class="{ 'container detail-page': !project }">
+    <ContentState
+      kind="detail"
+      :status="status"
+      @retry="refresh()"
+    >
+      <ProjectDetail
+        v-if="project"
+        :project="project"
+      />
+      <ContactCta />
+    </ContentState>
+  </div>
 </template>
