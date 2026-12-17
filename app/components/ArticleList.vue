@@ -2,7 +2,7 @@
 import type { ArticleContent } from '~/data/site'
 import { publishedText } from '~/utils/publishedContent'
 
-withDefaults(defineProps<{ items: ArticleContent[], headingLevel?: 'h2' | 'h3' }>(), { headingLevel: 'h2' })
+withDefaults(defineProps<{ items: Omit<ArticleContent, 'sections' | 'role'>[], headingLevel?: 'h2' | 'h3' }>(), { headingLevel: 'h2' })
 const instanceId = useId()
 </script>
 
