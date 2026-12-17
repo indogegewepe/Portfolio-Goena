@@ -1,32 +1,9 @@
 <script setup lang="ts">
-import { siteUrl, jsonLd } from '#shared/utils/siteSeo'
 import type { ArticleContent } from '~/data/site'
 import { publishedText, publishedSections } from '~/utils/publishedContent'
 
 const props = defineProps<{ article: ArticleContent }>()
 const sections = computed(() => publishedSections(props.article.sections))
-
-const article = props.article
-const config = useRuntimeConfig()
-const { canonical, image } = usePageSeo(article.title, article.summary, {
-  type: 'article', image: article.image, publishedTime: article.date, author: article.author
-})
-const brandAuthor = article.author?.replace(/\s/g, '').toLowerCase() === 'goenalabs'
-useHead(() => ({ script: [{ key: 'article-schema', type: 'application/ld+json', innerHTML: jsonLd({
-  '@context': 'https://schema.org', '@type': 'BlogPosting',
-  '@id': `${canonical.value}#article`, 'url': canonical.value,
-  'headline': publishedText(article.title), 'description': publishedText(article.summary),
-  'image': [image], 'inLanguage': 'id-ID',
-  'mainEntityOfPage': { '@type': 'WebPage', '@id': canonical.value },
-  'datePublished': article.date,
-  'author': article.author
-    ? {
-        '@type': brandAuthor ? 'Organization' : 'Person', 'name': article.author,
-        ...(brandAuthor ? { '@id': `${siteUrl(config.public.siteUrl)}#organization`, 'url': siteUrl(config.public.siteUrl, '/about') } : {})
-      }
-    : undefined,
-  'publisher': { '@id': `${siteUrl(config.public.siteUrl)}#organization` }
-}) }] }))
 </script>
 
 <template>

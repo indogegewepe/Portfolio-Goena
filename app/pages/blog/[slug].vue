@@ -1,24 +1,33 @@
 <script setup lang="ts">
-definePageMeta({ key: route => route.path })
+import { articles } from '~/data/site'
+import { siteUrl, jsonLd } from '#shared/utils/siteSeo'
+import { publishedText } from '~/utils/publishedContent'
+
 const route = useRoute()
-const { data: article, status, error, refresh } = await useLazyFetch(`/api/articles/${encodeURIComponent(String(route.params.slug))}`)
-watch(error, (failure) => {
-  if (failure?.statusCode === 404) showError({ statusCode: 404, statusMessage: 'Artikel tidak ditemukan' })
-}, { immediate: true })
-useContentStatus(status)
+const article = articles.find(item => item.slug === route.params.slug)
+if (!article) throw createError({ statusCode: 404, statusMessage: 'Artikel tidak ditemukan' })
+const config = useRuntimeConfig()
+const { canonical, image } = usePageSeo(article.title, article.summary, {
+  type: 'article', image: article.image, publishedTime: article.date, author: article.author
+})
+const brandAuthor = article.author?.replace(/\s/g, '').toLowerCase() === 'goenalabs'
+useHead(() => ({ script: [{ key: 'article-schema', type: 'application/ld+json', innerHTML: jsonLd({
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  '@id': `${canonical.value}#article`, 'url': canonical.value,
+  'headline': publishedText(article.title), 'description': publishedText(article.summary),
+  'image': [image], 'inLanguage': 'id-ID',
+  'mainEntityOfPage': { '@type': 'WebPage', '@id': canonical.value },
+  'datePublished': article.date,
+  'author': article.author
+    ? {
+        '@type': brandAuthor ? 'Organization' : 'Person', 'name': article.author,
+        ...(brandAuthor ? { '@id': `${siteUrl(config.public.siteUrl)}#organization`, 'url': siteUrl(config.public.siteUrl, '/about') } : {})
+      }
+    : undefined,
+  'publisher': { '@id': `${siteUrl(config.public.siteUrl)}#organization` }
+}) }] }))
 </script>
 
 <template>
-  <div :class="{ 'container detail-page': !article }">
-    <ContentState
-      kind="detail"
-      :status="status"
-      @retry="refresh()"
-    >
-      <ArticleDetail
-        v-if="article"
-        :article="article"
-      />
-    </ContentState>
-  </div>
+  <ArticleDetail :article="article" />
 </template>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-const { data: articles, status: articlesStatus, refresh: articlesRefresh } = await useLazyFetch('/api/articles', { default: () => [] })
-useContentStatus(articlesStatus)
+import { articles } from '~/data/site'
 
 usePageSeo('Artikel Teknologi & Produk Digital', 'Baca gagasan Goena Labs tentang website, aplikasi, pencatatan usaha, dan alat bantu untuk pekerjaan sehari-hari.')
 </script>
@@ -16,22 +15,16 @@ usePageSeo('Artikel Teknologi & Produk Digital', 'Baca gagasan Goena Labs tentan
       class="container listing-section"
       aria-label="Daftar artikel"
     >
-      <ContentState
-        kind="articles"
-        :status="articlesStatus"
-        @retry="articlesRefresh()"
+      <div
+        v-if="!articles.length"
+        class="large-empty"
       >
-        <div
-          v-if="!articles.length"
-          class="large-empty"
-        >
-          <h2>Belum ada artikel yang dipublikasikan.</h2><p>Artikel akan ditampilkan di sini setelah kontennya tersedia.</p>
-        </div>
-        <ArticleList
-          v-else
-          :items="articles"
-        />
-      </ContentState>
+        <h2>Belum ada artikel yang dipublikasikan.</h2><p>Artikel akan ditampilkan di sini setelah kontennya tersedia.</p>
+      </div>
+      <ArticleList
+        v-else
+        :items="articles"
+      />
     </section>
     <ContactCta />
   </div>
