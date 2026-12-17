@@ -1,6 +1,10 @@
 # Mengaktifkan Firestore dan R2
 
-Proyek Firebase dan bucket R2 yang dipakai saat ini khusus development. Di Vercel, pilih **Preview** dan batasi variabel ke branch `dev`. Pastikan `dev` tidak ditetapkan sebagai Production Branch. Jangan salin kredensial development ke Production. Lihat [pengaturan variabel per branch](https://vercel.com/docs/environment-variables).
+Production memakai branch `main` di Vercel dan domain https://goenalabs.bagasuwaidha.my.id. Firestore dan bucket R2 yang sudah digunakan di Preview juga menjadi sumber data produksi. Perubahan data dari lingkungan mana pun dengan akses tulis dapat memengaruhi pengunjung. Gunakan emulator untuk pengujian tulis.
+
+Konfigurasi aktif menggunakan `NUXT_CONTENT_SOURCE=firestore` dan `NUXT_FIREBASE_AUTH_MODE=key`. Simpan kunci Firebase dan secret R2 sebagai variabel sensitif di Vercel Production. Jangan masukkan variabel migrasi ke Vercel. Biarkan `NUXT_PUBLIC_SITE_INDEXABLE` mengikuti nilai bawaan Production. Gunakan `false` untuk lokal dan Preview.
+
+Aturan di [firestore.rules](firestore.rules) menutup akses klien langsung. Nuxt membaca melalui IAM. Perubahan file aturan perlu diterapkan tersendiri melalui Firebase. Gambar diakses melalui rute Nuxt `/media/` dengan token R2 pembaca.
 
 Mode awal `NUXT_CONTENT_SOURCE=local` membaca konten lama tanpa kredensial. Halaman publik memakai API yang sama untuk kedua mode. Dashboard admin dan Firebase Auth belum diperlukan.
 
@@ -28,7 +32,7 @@ Gunakan Node 22.23+ atau Node 24. Salin `.env.example` ke `.env` jika belum ada.
 
 Kolom private key hanya dipakai dalam mode `key` bila sudah memiliki JSON. Di .env, bungkus nilai private_key dalam tanda petik ganda dan pertahankan urutan `\n` dari JSON. Jangan menyalin koma penutup. Jangan gunakan awalan `NUXT_PUBLIC_` untuk kredensial. Pastikan `FIRESTORE_EMULATOR_HOST` tidak disetel saat memakai layanan asli.
 
-### Login tanpa private key Firebase
+### Opsi beralih ke autentikasi tanpa private key Firebase
 
 **Lokal**. Gunakan [Google Cloud CLI dan Application Default Credentials](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment). Jalankan `gcloud auth application-default login` dengan akun yang memiliki akses ke proyek. Set `NUXT_FIREBASE_AUTH_MODE=adc` untuk website lokal dan `FIREBASE_MIGRATION_AUTH_MODE=adc` untuk migrasi. Project ID tetap wajib. Jangan salin file kredensial ADC ke Vercel.
 
@@ -36,17 +40,17 @@ Kolom private key hanya dipakai dalam mode `key` bila sudah memiliki JSON. Di .e
 
 1. Aktifkan OIDC dengan issuer Team di Vercel. Di Google Cloud aktifkan IAM Service Account Credentials API dan Security Token Service. Buat Workload Identity Pool khusus Goena dengan provider OIDC.
 2. Isi issuer `https://oidc.vercel.com/TEAM_SLUG` dan pilih **Allowed audiences** dengan nilai `https://vercel.com/TEAM_SLUG`. Petakan `google.subject` ke `assertion.sub`. Ganti TEAM_SLUG dan PROJECT_NAME dengan nilai dari Vercel.
-3. Berikan **Workload Identity User** pada service account pembaca development untuk principal Preview berikut, memakai nomor numerik proyek Google dan ID pool yang dibuat. Principal ini mencakup Preview proyek tersebut. Pembatasan variabel ke branch `dev` di Vercel tidak membatasi izin IAM per branch.
+3. Untuk Production, berikan **Workload Identity User** pada service account pembaca untuk principal berikut. Gunakan nomor numerik proyek Google dan ID pool yang dibuat. Siapkan binding terpisah untuk Preview jika diperlukan.
 
 ```text
-principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/owner:TEAM_SLUG:project:PROJECT_NAME:environment:preview
+principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/owner:TEAM_SLUG:project:PROJECT_NAME:environment:production
 ```
 
 4. Atur variabel server ini beserta empat variabel baca R2 di Vercel. Hilangkan `NUXT_FIREBASE_PRIVATE_KEY` serta seluruh kredensial migrasi dari environment Vercel. Akun Firebase Admin SDK memiliki akses luas dan tidak diperlukan untuk produksi.
 
 ```dotenv
 NUXT_CONTENT_SOURCE=firestore
-NUXT_PUBLIC_SITE_INDEXABLE=false
+NUXT_PUBLIC_SITE_INDEXABLE=true
 NUXT_FIREBASE_AUTH_MODE=vercel
 NUXT_FIREBASE_PROJECT_ID=PROJECT_ID
 NUXT_FIREBASE_CLIENT_EMAIL=goena-web@PROJECT_ID.iam.gserviceaccount.com
@@ -65,7 +69,7 @@ npm run content:migrate -- --apply --project=PROJECT_ID --bucket=goena-labs
 - Dataset awal berisi 18 proyek, 2 artikel, 3 kelompok, 10 layanan, dan 20 gambar. Pratinjau tidak dimigrasikan. Gambar disimpan tanpa mengubah isi dalam pola `projects/<slug>/<sha256>.<ext>` atau `articles/<slug>/<sha256>.<ext>`.
 - Skrip memeriksa konflik dokumen, mengunggah gambar yang belum ada, memeriksa ulang hash dan MIME, lalu membuat dokumen yang belum ada dalam satu batch. Gambar yang sudah terunggah tetap tersedia bila batch gagal. Jalankan ulang untuk melanjutkan. Dokumen yang berubah menghentikan proses agar suntingan tidak tertimpa.
 - Setelah migrasi, ubah `NUXT_CONTENT_SOURCE=firestore`, jalankan ulang `npm run dev`, periksa beranda, daftar, detail, gambar, dan `/sitemap.xml`. Cabut kunci penulis setelah verifikasi dan hapus kredensial yang sudah dicabut dari `.env.migration`.
-- Gunakan konfigurasi tanpa kunci di atas hanya untuk Preview branch `dev`. Perubahan environment memerlukan deployment baru. Perubahan konten terbaca setelah cache kedaluwarsa.
+- Uji akses sesuai mode autentikasi dan environment Vercel yang dipilih. Perubahan environment memerlukan deployment baru. Perubahan konten terbaca setelah cache kedaluwarsa.
 - Untuk kembali ke salinan bawaan repo, set `NUXT_CONTENT_SOURCE=local` lalu restart atau deploy ulang. Periksa salinan lokal sebelum rollback karena isinya bisa berbeda dari publikasi terbaru. Kegagalan cloud tidak mengaktifkan rollback otomatis.
 
 ## 4. Pengelolaan konten
