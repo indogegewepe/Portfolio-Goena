@@ -3,7 +3,7 @@ import type { ProjectContent } from '~/data/site'
 import { publishedText } from '~/utils/publishedContent'
 
 withDefaults(defineProps<{
-  items: Omit<ProjectContent, 'sections' | 'role'>[]
+  items: ProjectContent[]
   headingLevel?: 'h2' | 'h3'
 }>(), { headingLevel: 'h2' })
 const instanceId = useId()

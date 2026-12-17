@@ -1,8 +1,8 @@
+import { projects, articles } from '../../app/data/site'
 import { publishedText } from '../../app/utils/publishedContent'
 import { siteUrl, xmlEscape } from '../../shared/utils/siteSeo'
 
-export default defineEventHandler(async (event) => {
-  const [projects, articles] = await Promise.all([getProjects(), getArticles()])
+export default defineEventHandler((event) => {
   const config = useRuntimeConfig(event)
   const paths = [
     '/', '/projects', '/blog', '/about', '/contact', '/privacy-policy', '/terms-of-service',

@@ -1,6 +1,6 @@
 # Goena Labs
 
-Website profil perusahaan berbahasa Indonesia menggunakan Nuxt 4 dan Vue 3. Konten proyek, artikel, dan layanan dapat dibaca dari data lokal atau Firestore. Lihat [panduan migrasi Firestore dan R2](CONTENT.md).
+Website profil perusahaan berbahasa Indonesia menggunakan Nuxt 4 dan Vue 3. Konten asli belum diberikan; semua informasi yang belum diketahui ditandai dengan kurung siku atau empty state.
 
 ## Menjalankan
 
@@ -24,17 +24,17 @@ node .output/server/index.mjs
 - `/projects`: daftar proyek editorial atau empty state.
 - `/blog`: daftar artikel atau empty state. Pencarian/filter belum dibutuhkan tanpa artikel.
 - `/about`: profil, misi, prinsip, dan pendekatan yang sudah diisi.
-- `/contact`: tautan email, WhatsApp, Threads, Instagram, Facebook, YouTube, dan TikTok dari sumber kontak terpusat.
+- `/contact`: tautan email, WhatsApp, Threads, dan Instagram dari sumber kontak terpusat.
 - `/projects/pratinjau`, `/blog/pratinjau`: tidak ditampilkan; mengembalikan 404.
 - `/projects/:slug`, `/blog/:slug`: detail konten asli dari data. Slug tidak dikenal mengembalikan 404.
 
-Edit `app/data/site.ts` untuk profil perusahaan dan kontak. Data proyek, layanan, dan artikel lokal menjadi sumber awal migrasi. Komponen presentasi terpisah dari data. Gambar, teknologi, tanggal, penulis, dan tautan hanya ditampilkan jika datanya tersedia.
+Edit `app/data/site.ts` untuk konten perusahaan, proyek, dan artikel. Komponen presentasi terpisah dari data. Gambar, teknologi, tanggal, penulis, dan tautan hanya ditampilkan jika datanya tersedia.
 
 Konten dalam kurung siku disaring pada tampilan melalui `app/utils/publishedContent.ts`. Bagian dan heading yang hanya berisi placeholder tidak dirender. Jika paragraf berisi informasi nyata dan catatan placeholder, informasi nyatanya dipertahankan. Data mentah tetap tersedia untuk dilengkapi kemudian. Gambar yang belum tersedia tidak menampilkan ilustrasi atau kotak placeholder.
 
 Light/dark mode tersedia dari header desktop dan mobile. Default terang; pilihan pengguna disimpan pada cookie `goena-theme` selama satu tahun dan diterapkan saat server merender halaman. Uji kedua tema dengan `scripts/verify-theme.mjs` menggunakan konfigurasi Playwright Core yang sama seperti script verifikasi utama.
 
-Folder `content/` dan `content.config.ts` adalah sisa starter sebelumnya. Keduanya tidak dimuat oleh aplikasi. Modul konten, UI, gambar, motion, dan OG generator bawaan starter tidak diaktifkan karena implementasi ini memakai komponen Vue, kontrol HTML semantik, dan metadata Nuxt secara langsung.
+Folder `content/` dan `content.config.ts` adalah sisa starter sebelumnya. Keduanya tidak dimuat oleh aplikasi. Modul konten, UI, gambar, motion, dan OG generator bawaan starter tidak diaktifkan karena implementasi ini memakai komponen Vue, kontrol HTML semantik, dan metadata Nuxt secara langsung. Tidak ada dependensi aplikasi baru yang ditambahkan.
 
 ## Kontak langsung
 
